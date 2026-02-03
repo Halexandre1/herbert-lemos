@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
+import herbertPhoto from "@/assets/herbert-lemos.jpg";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -28,15 +29,11 @@ const AboutSection = () => {
             <div className="relative">
               {/* Main photo container */}
               <div className="w-64 h-64 md:w-80 md:h-80 mx-auto lg:mx-0 rounded-full bg-gradient-to-br from-primary to-primary/80 overflow-hidden shadow-2xl">
-                <div className="w-full h-full bg-primary/20 flex items-center justify-center">
-                  <svg
-                    className="w-32 h-32 text-primary-foreground/60"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                  </svg>
-                </div>
+                <img
+                  src={herbertPhoto}
+                  alt="Herbert Lemos - Contador"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
 
               {/* Decorative ring */}
