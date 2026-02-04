@@ -7,6 +7,11 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // CONFIGURAÇÃO DO WHATSAPP
+  const phoneNumber = "5562993684921";
+  const message = "Olá! Gostaria de falar com um especialista sobre serviços contábeis.";
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -52,11 +57,15 @@ const Header = () => {
                 {link.label}
               </a>
             ))}
-            <Button
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6"
-            >
-              Falar com Especialista
-            </Button>
+            
+            {/* BOTÃO DESKTOP ATIVADO */}
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <Button
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6"
+              >
+                Falar com Especialista
+              </Button>
+            </a>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -90,9 +99,12 @@ const Header = () => {
                   </a>
                 ))}
                 <div className="px-4 pt-2">
-                  <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
-                    Falar com Especialista
-                  </Button>
+                  {/* BOTÃO MOBILE ATIVADO */}
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="w-full">
+                    <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+                      Falar com Especialista
+                    </Button>
+                  </a>
                 </div>
               </div>
             </motion.nav>
