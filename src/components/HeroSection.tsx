@@ -1,9 +1,16 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-image.jpg";
 
 const HeroSection = () => {
+  // CONFIGURAÇÃO DO WHATSAPP
+  const phoneNumber = "5562993684921";
+  const message = "Olá! Gostaria de saber mais sobre a Consultoria Gratuita.";
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+  // Usando uma URL de imagem externa para evitar erros de arquivo não encontrado
+  const heroImageUrl = "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop";
+
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       {/* Background gradient */}
@@ -47,20 +54,27 @@ const HeroSection = () => {
               transition={{ delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
-              <Button
-                size="lg"
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-6 text-lg group"
-              >
-                Quero uma Consultoria Gratuita
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-6 text-lg"
-              >
-                Conhecer Serviços
-              </Button>
+              {/* BOTÃO 1: WHATSAPP */}
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-6 text-lg group w-full"
+                >
+                  Quero uma Consultoria Gratuita
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </a>
+
+              {/* BOTÃO 2: SERVIÇOS (ÂNCORA) */}
+              <a href="#servicos" className="w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-6 text-lg w-full"
+                >
+                  Conhecer Serviços
+                </Button>
+              </a>
             </motion.div>
 
             {/* Trust indicators */}
@@ -85,7 +99,7 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Image */}
+          {/* Image Section */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -94,9 +108,12 @@ const HeroSection = () => {
           >
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <img
-                src={heroImage}
+                src={heroImageUrl}
                 alt="Contabilidade inteligente e moderna"
                 className="w-full h-[500px] object-cover"
+                onError={(e) => {
+                  e.currentTarget.src = "https://images.unsplash.com/photo-1454165833767-027ffea9e77b?q=80&w=1000&auto=format&fit=crop";
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
             </div>
@@ -106,7 +123,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
-              className="absolute -bottom-6 -left-6 bg-card p-6 rounded-xl shadow-xl"
+              className="absolute -bottom-6 -left-6 bg-card p-6 rounded-xl shadow-xl border border-border"
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
