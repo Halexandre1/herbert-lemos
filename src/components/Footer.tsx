@@ -99,13 +99,15 @@ const Footer = () => {
                   href="tel:+5562993684921"
                   className="text-primary-foreground/80 hover:text-accent transition-colors text-sm"
                 >
-                  (11) 99999-9999
+                  {/* CORREÇÃO AQUI: O texto visual ainda dizia (11) 9999... */}
+                  (62) 99368-4921
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                 <span className="text-primary-foreground/80 text-sm">
-                  São Paulo, SP - Brasil
+                  {/* CORREÇÃO AQUI: Estava São Paulo */}
+                  Goiânia, GO - Brasil
                 </span>
               </li>
             </ul>
