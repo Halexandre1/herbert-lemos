@@ -1,26 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-pt">
   <head>
+    <!-- Define a codificação de caracteres para aceitar acentos e símbolos -->
     <meta charset="UTF-8" />
+    
+    <!-- Garante que o site seja responsivo (ajuste o tamanho no telemóvel) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
 
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
+    <!-- TÍTULO DA PÁGINA: O que aparece na aba do navegador -->
+    <title>Minha Landing Page Incrível</title>
+    
+    <!-- DESCRIÇÃO: Ajuda o Google a entender o teu site -->
+    <meta name="description" content="Bem-vindo à minha nova landing page criada com Lovable e React." />
+    <meta name="author" content="Teu Nome" />
+
+    <!-- CONFIGURAÇÕES PARA REDES SOCIAIS (Open Graph) -->
+    <!-- Estas tags definem como o site aparece ao ser partilhado no WhatsApp ou Facebook -->
+    <meta property="og:title" content="Minha Landing Page Incrível" />
+    <meta property="og:description" content="Aprende programação e cria sites modernos connosco." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <!-- Link para uma imagem que aparecerá na pré-visualização -->
+    <meta property="og:image" content="https://teusite.com/imagem-preview.png" />
 
+    <!-- CONFIGURAÇÕES PARA O TWITTER -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:site" content="@teuusuario" />
+    <meta name="twitter:image" content="https://teusite.com/imagem-preview.png" />
   </head>
 
   <body>
+    <!-- O "ROOT" (Raiz): É aqui que a "mágica" acontece. 
+         O React vai injetar todo o conteúdo visual dentro desta div. -->
     <div id="root"></div>
+
+    <!-- SCRIPT: Este comando chama o ficheiro principal de lógica (React/TypeScript).
+         É aqui que o Lovable coloca o código que desenha os botões e textos. -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
