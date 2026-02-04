@@ -9,7 +9,7 @@ const HeroSection = () => {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   // Usando uma URL de imagem externa para evitar erros de arquivo não encontrado
-  const heroImageUrl = "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop";
+  const heroImageUrl = "https://images.unsplash.com/photo-1554224155-169742988562?q=80&w=1000&auto=format&fit=crop";
 
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
