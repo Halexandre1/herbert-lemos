@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 
 const WhatsAppButton = () => {
-  const phoneNumber = "5511999999999"; // Replace with actual number
+  const phoneNumber = "(62) 9 9368-4921"; // Replace with actual number
   const message = "Olá! Gostaria de saber mais sobre os serviços contábeis.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
