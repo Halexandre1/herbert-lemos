@@ -157,13 +157,14 @@
   .ic-wpp{background:#25d366}.ic-mail{background:#1e88e5}.ic-in{background:#0a66c2}
 
   /* ========== RODAPÉ ========== */
-  .rod{border-top:1px solid var(--linha);padding:34px 0}
-  .rod .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--cinza);font-size:.9rem}
+  .rod{position:fixed;inset:auto 0 0 0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--linha);padding:12px 0}
+  body{padding-bottom:58px}
+  .rod .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--cinza);font-size:.85rem}
   .rod nav{display:flex;gap:22px}
   .rod a:hover{color:var(--azul)}
 
   /* Botão flutuante WhatsApp */
-  .wpp{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:45;transition:transform .2s}
+  .wpp{position:fixed;right:22px;bottom:78px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:45;transition:transform .2s}
   .wpp:hover{transform:scale(1.08)}
 
   /* ========== TABLET / CELULAR ========== */
@@ -194,7 +195,12 @@
     .cab .wrap{height:68px}
     .serv-grade{grid-template-columns:1fr}
     section{padding:90px 0}
-    .rod .wrap{flex-direction:column;text-align:center}
+    .rod{padding:10px 0}
+    .rod .wrap{font-size:.75rem;gap:12px}
+    .rod .longo{display:none}
+    .rod nav{gap:14px}
+    body{padding-bottom:50px}
+    .wpp{bottom:66px;width:52px;height:52px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -275,7 +281,7 @@
   <div class="wrap">
     <div class="sobre-texto">
       <h2>Por que escolher a Herbert Lemos?</h2>
-      <p>Somos mais do que contabilidade. Oferecemos soluções práticas para descomplicar a gestão de MEIs e pequenos negócios, com atenção ao detalhe e foco no crescimento.</p>
+      <p>Papelada, prazos e números não precisam tirar o seu sono. Eu transformo a burocracia em uma rotina simples, para MEIs e pequenos negócios crescerem com organização e tranquilidade.</p>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Atendimento direto pelo WhatsApp, sem robô e sem fila</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Experiência prática na área fiscal e de documentos</li>
@@ -326,7 +332,7 @@
 <!-- ================= FRASE ================= -->
 <section class="frase">
   <div class="wrap">
-    <blockquote>Cuido da sua contabilidade para que você cuide do que realmente importa: o seu negócio.</blockquote>
+    <blockquote>Eu cuido da burocracia para que você cuide do que realmente importa: o seu negócio.</blockquote>
     <cite>Herbert Lemos</cite>
   </div>
 </section>
@@ -362,7 +368,7 @@
 <!-- ================= RODAPÉ ================= -->
 <footer class="rod">
   <div class="wrap">
-    <span>© <span id="ano">2026</span> Herbert Lemos Assessoria Contábil. Todos os direitos reservados.</span>
+    <span>© <span id="ano">2026</span> Herbert Lemos<span class="longo"> Assessoria Contábil. Todos os direitos reservados</span>.</span>
     <nav aria-label="Links do rodapé">
       <a href="#servicos">Serviços</a>
       <a href="#contato">Contato</a>
