@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar de IA | Herbert Lemos</title>
+<meta name="description" content="Radar de IA: as novidades e ferramentas de inteligência artificial do mundo todo, explicadas em português simples e atualizadas todo dia.">
+<meta property="og:title" content="Radar de IA | Herbert Lemos">
+<meta property="og:description" content="Novidades e ferramentas de IA do mundo todo, em português simples, todo dia.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo.webp">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#000000;
+    --grafite:#141518;
+    --linha:#26282d;
+    --azul:#0cc0df;
+    --azul-escuro:#0899b3;
+    --branco:#ffffff;
+    --cinza:#a3a8b0;
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Poppins',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{background:var(--preto);color:var(--branco);font-family:var(--sans);font-size:1rem;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--azul);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1160px,90%);margin:0 auto}
+
+  /* ========== CABEÇALHO FIXO ========== */
+  .cab{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  .cab.rolou{background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linha)}
+  .cab .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+  .marca{display:flex;align-items:center;gap:12px}
+  .marca img{width:44px;height:52px;object-fit:cover;border-radius:6px}
+  .marca strong{display:block;font-weight:600;font-size:1.05rem;line-height:1.1}
+  .marca small{display:block;color:var(--cinza);font-size:.78rem;line-height:1.2}
+  .menu{display:flex;align-items:center;gap:34px}
+  .menu a{font-size:.95rem;font-weight:500;color:#d9dce0;position:relative;padding:4px 0}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--azul);transition:width .25s}
+  .menu a:hover{color:#fff}
+  .menu a:hover::after{width:100%}
+  .menu .cta-cab{background:var(--azul);color:#00141a;padding:10px 20px;border-radius:999px;font-weight:600}
+  .menu .cta-cab::after{display:none}
+  .menu .cta-cab:hover{background:#fff;color:#000}
+  .abre-menu{display:none;background:none;border:0;color:#fff;cursor:pointer;width:44px;height:44px}
+
+  /* ========== BOTÕES ========== */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:1rem;transition:background .2s,color .2s}
+  .btn-azul{background:var(--azul);color:#00141a}
+  .btn-azul:hover{background:#fff;color:#000}
+  .btn-linha{border:1px solid #3a3d44;color:#fff}
+  .btn-linha:hover{border-color:var(--azul);color:var(--azul)}
+
+  /* ========== RODAPÉ ========== */
+  .rod{position:fixed;inset:auto 0 0 0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--linha);padding:12px 0}
+  body{padding-bottom:58px}
+  .rod .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--cinza);font-size:.85rem}
+  .rod nav{display:flex;gap:22px}
+  .rod a:hover{color:var(--azul)}
+
+  /* Botão flutuante WhatsApp */
+  .wpp{position:fixed;right:22px;bottom:78px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:45;transition:transform .2s}
+  .wpp:hover{transform:scale(1.08)}
+
+  
+  /* ========== RADAR DE IA ========== */
+  .menu a.ativo{color:#fff}
+  .menu a.ativo::after{width:100%}
+  .topo-radar{padding:150px 0 40px;position:relative;overflow:hidden}
+  .topo-radar::before{content:"";position:absolute;width:560px;aspect-ratio:1;border-radius:50%;right:-160px;top:-120px;
+    background:radial-gradient(circle,rgba(12,192,223,.28),rgba(12,192,223,.05) 55%,transparent 70%)}
+  .topo-radar::after{content:"";position:absolute;width:480px;aspect-ratio:1;border-radius:50%;right:-120px;top:-80px;border:1px solid rgba(12,192,223,.3)}
+  .selo-novo{display:inline-block;background:rgba(12,192,223,.14);color:var(--azul);border:1px solid rgba(12,192,223,.4);border-radius:999px;padding:4px 14px;font-size:.8rem;font-weight:600;letter-spacing:.04em}
+  .topo-radar h1{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:18px 0 0;position:relative}
+  .topo-radar h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--azul)}
+  .topo-radar p{color:#c9cdd3;font-size:1.1rem;max-width:36em;margin-top:20px;position:relative}
+  .numeros{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;position:relative}
+  .numeros div b{display:block;font-size:2rem;font-weight:700;line-height:1}
+  .numeros div span{color:var(--cinza);font-size:.88rem}
+  .abas{position:sticky;top:76px;z-index:30;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+  .abas .wrap{display:flex;gap:6px}
+  .abas button{background:none;border:0;color:var(--cinza);font:inherit;font-weight:600;padding:16px 14px;cursor:pointer;border-bottom:2px solid transparent}
+  .abas button.on{color:#fff;border-color:var(--azul)}
+  .conteudo{padding:34px 0 70px}
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .busca{flex:1 1 320px;background:var(--grafite);border:1px solid var(--linha);color:#fff;border-radius:999px;padding:14px 22px;font:inherit;font-size:1rem}
+  .busca:focus{outline:none;border-color:var(--azul)}
+  .filtros select{background:var(--grafite);border:1px solid var(--linha);color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:.9rem}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none;margin-bottom:8px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:transparent;border:1px solid #3a3d44;color:#d9dce0;border-radius:999px;padding:8px 16px;font:inherit;font-size:.88rem;cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--azul);border-color:var(--azul);color:#00141a;font-weight:600}
+  .cont{color:var(--cinza);font-size:.88rem;margin:6px 0 16px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--grafite);border:1px solid var(--linha);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s}
+  .card:hover{border-color:var(--azul)}
+  .card h3{font-size:1.12rem;font-weight:600;line-height:1.3}
+  .card h3 a:hover{color:var(--azul)}
+  .card p{color:var(--cinza);font-size:.95rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .tag{font-size:.76rem;color:#c9cdd3;background:#1c1e22;border-radius:999px;padding:3px 10px}
+  .tag.novo{background:rgba(12,192,223,.16);color:var(--azul)}
+  .dia{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:36px 0 16px;padding-top:24px;border-top:1px solid var(--linha)}
+  .dia:first-child{margin-top:0;border-top:0;padding-top:0}
+  .dia h2{font-size:1.5rem;font-weight:700}
+  .dia i{font-family:var(--serif);color:var(--cinza);font-size:1.05rem}
+  .dica{font-size:.88rem;color:#d9f6fb;background:rgba(12,192,223,.1);border-left:3px solid var(--azul);border-radius:8px;padding:10px 12px}
+  .vazio{color:var(--cinza);text-align:center;padding:60px 10px}
+  .aviso{color:var(--cinza);font-size:.82rem;margin-top:40px;text-align:center}
+  @media (max-width:760px){.topo-radar{padding:120px 0 30px}.abas{top:68px}.topo-radar::before,.topo-radar::after{display:none}}
+
+  @media (max-width:760px){
+    .abre-menu{display:grid;place-items:center}
+    .menu{position:fixed;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(0,0,0,.96);
+      border-bottom:1px solid var(--linha);padding:10px 5% 24px;transform:translateY(-130%);transition:transform .3s;z-index:-1}
+    .menu.aberto{transform:none}
+    .menu a{padding:16px 0;border-bottom:1px solid var(--linha);font-size:1.05rem}
+    .menu a::after{display:none}
+    .menu .cta-cab{margin-top:18px;text-align:center;border:0}
+    .cab .wrap{height:68px}
+    .rod{padding:10px 0}
+    .rod .wrap{font-size:.75rem;gap:12px}
+    .rod .longo{display:none}
+    .rod nav{gap:14px}
+    body{padding-bottom:50px}
+    .wpp{bottom:66px;width:52px;height:52px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= CABEÇALHO (fixo no topo) ================= -->
+<header class="cab" id="cab">
+  <div class="wrap">
+    <a href="./" class="marca" aria-label="Herbert Lemos, voltar ao início">
+      <img src="assets/logo.webp" alt="">
+      <span><strong>Herbert Lemos</strong><small>Assessoria para MEIs e pequenos negócios</small></span>
+    </a>
+    <button class="abre-menu" id="abreMenu" aria-label="Abrir menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="./#como-funciona">Como funciona</a>
+      <a href="./#sobre">Sobre</a>
+      <a href="./#servicos">Serviços</a>
+      <a href="./#contato">Contato</a>
+      <a href="radar.html" class="ativo" aria-current="page">Radar de IA</a>
+      <a class="cta-cab" href="https://wa.me/5562993684921?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20a%20minha%20empresa." target="_blank" rel="noopener">Fale comigo</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+<section class="topo-radar" style="padding-bottom:40px">
+  <div class="wrap">
+    <span class="selo-novo">Atualizado todo dia</span>
+    <h1>Radar de <em>IA</em></h1>
+    <p>As novidades e as ferramentas de inteligência artificial do mundo todo, incluindo a China, explicadas em português simples. Um robô reúne mais de 20 fontes toda manhã e organiza tudo aqui.</p>
+    <div class="numeros" id="numeros"></div>
+  </div>
+</section>
+
+<div class="abas"><div class="wrap">
+  <button id="tab-cat" class="on" onclick="aba('cat')">Catálogo de ferramentas</button>
+  <button id="tab-nov" onclick="aba('nov')">Novidades do dia</button>
+</div></div>
+
+<section class="conteudo" style="padding-top:34px">
+  <div class="wrap">
+    <div id="cat">
+      <div class="filtros">
+        <input class="busca" id="q" type="search" placeholder="Procure: vídeo, transcrever, planilha, nota fiscal…" oninput="render()">
+        <select id="preco" onchange="render()" aria-label="Preço"><option value="">Qualquer preço</option></select>
+        <select id="pais" onchange="render()" aria-label="País"><option value="">Qualquer país</option></select>
+        <select id="ordem" onchange="render()" aria-label="Ordem">
+          <option value="novo">Mais recentes</option>
+          <option value="mencoes">Mais comentadas</option>
+          <option value="nome">A a Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="cont" id="cont"></div>
+      <div class="grade" id="grade"><div class="vazio">Carregando…</div></div>
+    </div>
+    <div id="nov" hidden></div>
+    <p class="aviso">Resumos gerados com IA a partir de fontes públicas. Confira sempre o link original antes de usar uma ferramenta.</p>
+  </div>
+</section>
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rod">
+  <div class="wrap">
+    <span>© <span id="ano">2026</span> Herbert Lemos<span class="longo">. Todos os direitos reservados</span>.</span>
+    <nav aria-label="Links do rodapé">
+      <a href="./#servicos">Serviços</a>
+      <a href="./#contato">Contato</a>
+      <a href="https://www.linkedin.com/in/herbert-lemos/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Botão flutuante do WhatsApp -->
+<a class="wpp" href="https://wa.me/5562993684921" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const cab = document.getElementById('cab'); cab.classList.add('rolou');
+  const menu = document.getElementById('menu'), btn = document.getElementById('abreMenu');
+  btn.addEventListener('click', () => { const a = menu.classList.toggle('aberto'); btn.setAttribute('aria-expanded', a); });
+  menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { menu.classList.remove('aberto'); btn.setAttribute('aria-expanded', false); }));
+
+  // ===== Radar de IA (dados atualizados todo dia pelo robô do repositório Radar_IA) =====
+  const DADOS = "/Radar_IA/";
+  const EMO={"Lançamento grande":"🚀","China":"🇨🇳","Ferramenta prática":"🛠️","Vídeo":"🎬","Áudio e voz":"🎧","Imagem":"🖼️","Programação":"💻","Mercado e negócios":"📈","Texto e assistentes":"💬","Produtividade":"📊"};
+  const BAND={"China":"🇨🇳","EUA":"🇺🇸","França":"🇫🇷","Brasil":"🇧🇷","Reino Unido":"🇬🇧","Alemanha":"🇩🇪","Canadá":"🇨🇦","Japão":"🇯🇵","Coreia do Sul":"🇰🇷","Israel":"🇮🇱","Emirados Árabes":"🇦🇪","Índia":"🇮🇳"};
+  let CAT=[],NOV=[],catSel="";
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const okUrl=u=>/^https?:\/\//.test(u||"")?u:"#";
+  const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const fmt=d=>{const[a,m,dd]=(d||"").split("-");return dd?`${dd}/${m}/${a}`:""};
+  function aba(t){
+    for(const x of["cat","nov"]){document.getElementById(x).hidden=x!==t;document.getElementById("tab-"+x).classList.toggle("on",x===t)}
+    const topo=document.querySelector(".abas").offsetTop-76; if(scrollY>topo) scrollTo({top:topo});
+  }
+  function opcoes(id,valores){const s=document.getElementById(id);[...new Set(valores.filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=(BAND[v]?BAND[v]+" ":"")+v;s.appendChild(o)})}
+  function chips(){
+    const cont={};CAT.forEach(c=>{if(c.categoria)cont[c.categoria]=(cont[c.categoria]||0)+1});
+    const el=document.getElementById("chips");
+    const lista=[["","Todas",CAT.length],...Object.entries(cont).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,k,v])];
+    el.innerHTML=lista.map(([k,r,n])=>`<button class="chip${k===catSel?" on":""}" data-k="${esc(k)}">${k?(EMO[k]||"✨")+" ":""}${esc(r)} · ${n}</button>`).join("");
+    el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catSel=b.dataset.k;chips();render()});
+  }
+  function render(){
+    const q=norm(document.getElementById("q").value).split(/\s+/).filter(Boolean);
+    const preco=document.getElementById("preco").value,pais=document.getElementById("pais").value,ordem=document.getElementById("ordem").value;
+    const hoje=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+    let r=CAT.filter(c=>(!catSel||c.categoria===catSel)&&(!preco||c.preco===preco)&&(!pais||c.pais===pais)&&q.every(t=>norm([c.nome,c.o_que_faz,c.categoria,c.empresa,c.pais].join(" ")).includes(t)));
+    r.sort(ordem==="nome"?(a,b)=>a.nome.localeCompare(b.nome):ordem==="mencoes"?(a,b)=>(b.mencoes||0)-(a.mencoes||0):(a,b)=>(b.adicionado_em||"").localeCompare(a.adicionado_em||""));
+    document.getElementById("cont").textContent=`${r.length} de ${CAT.length} ferramentas`;
+    document.getElementById("grade").innerHTML=r.length?r.map(c=>`
+      <article class="card">
+        <h3><a href="${esc(okUrl(c.link))}" target="_blank" rel="noopener">${esc(c.nome)} ↗</a></h3>
+        <p>${esc(c.o_que_faz)}</p>
+        <div class="meta">
+          ${c.adicionado_em===hoje?'<span class="tag novo">Novo hoje</span>':""}
+          ${c.categoria?`<span class="tag">${EMO[c.categoria]||"✨"} ${esc(c.categoria)}</span>`:""}
+          ${c.preco?`<span class="tag">${esc(c.preco)}</span>`:""}
+          ${c.empresa?`<span class="tag">${esc(c.empresa)}</span>`:""}
+          ${c.pais?`<span class="tag">${BAND[c.pais]||"🌐"} ${esc(c.pais)}</span>`:""}
+        </div>
+      </article>`).join(""):`<div class="vazio">Nada encontrado. Tente outra palavra 🙂</div>`;
+  }
+  function novidades(){
+    const el=document.getElementById("nov");
+    if(!NOV.length){el.innerHTML='<div class="vazio">O primeiro resumo chega amanhã de manhã.</div>';return}
+    el.innerHTML=NOV.map(d=>`
+      <div class="dia"><h2>${fmt(d.dia)}</h2>${d.frase?`<i>${esc(d.frase)}</i>`:""}</div>
+      <div class="grade">${(d.destaques||[]).slice().sort((a,b)=>(b.importancia||0)-(a.importancia||0)).map(x=>`
+        <article class="card">
+          <h3><a href="${esc(okUrl(x.link))}" target="_blank" rel="noopener">${EMO[x.categoria]||"✨"} ${esc(x.titulo)} ↗</a></h3>
+          <p>${esc(x.explicacao)}</p>
+          ${x.dica?`<div class="dica">💡 ${esc(x.dica)}</div>`:""}
+          <div class="meta">
+            ${x.empresa?`<span class="tag">${esc(x.empresa)}</span>`:""}
+            ${x.pais?`<span class="tag">${BAND[x.pais]||"🌐"} ${esc(x.pais)}</span>`:""}
+          </div>
+        </article>`).join("")}</div>`).join("");
+  }
+  Promise.all([fetch(DADOS+"catalogo.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]),
+               fetch(DADOS+"novidades.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[])])
+  .then(([c,n])=>{
+    CAT=c;NOV=n;
+    const china=CAT.filter(x=>x.pais==="China").length;
+    document.getElementById("numeros").innerHTML=`<div><b>${CAT.length}</b><span>ferramentas no catálogo</span></div><div><b>${china}</b><span>da China 🇨🇳</span></div>${NOV[0]?`<div><b>${fmt(NOV[0].dia).slice(0,5)}</b><span>última atualização</span></div>`:""}`;
+    opcoes("preco",CAT.map(x=>x.preco));opcoes("pais",CAT.map(x=>x.pais));
+    chips();render();novidades();
+  });
+</script>
+</body>
+</html>
