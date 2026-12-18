@@ -1,8 +1,8 @@
 {
- "atualizado_em": "17/12/2026 21:59",
+ "atualizado_em": "17/12/2026 23:05",
  "status": {
-  "Receita Federal": "ok (309)",
-  "SEFAZ-GO": "ok (36)"
+  "Receita Federal": "erro: HTTPSConnectionPool(host='normas.receita.fazenda.gov.br', port=443): Max retries exceeded with url: /api/indexacao/ato/pesquisar (Caused by ConnectTim",
+  "SEFAZ-GO": "erro: HTTPSConnectionPool(host='goias.gov.br', port=443): Max retries exceeded with url: /economia/categoria/institucional/legislacao/tributaria/feed/ (Caus"
  },
  "atos": [
   {
