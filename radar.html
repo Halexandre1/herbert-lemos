@@ -285,8 +285,7 @@
                fetch(DADOS+"novidades.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[])])
   .then(([c,n])=>{
     CAT=c;NOV=n;
-    const china=CAT.filter(x=>x.pais==="China").length;
-    document.getElementById("numeros").innerHTML=`<div><b>${CAT.length}</b><span>ferramentas no catálogo</span></div><div><b>${china}</b><span>da China 🇨🇳</span></div>${NOV[0]?`<div><b>${fmt(NOV[0].dia).slice(0,5)}</b><span>última atualização</span></div>`:""}`;
+    document.getElementById("numeros").innerHTML=`<div><b>${CAT.length}</b><span>ferramentas no catálogo</span></div>${NOV[0]?`<div><b>${fmt(NOV[0].dia).slice(0,5)}</b><span>última atualização</span></div>`:""}`;
     opcoes("preco",CAT.map(x=>x.preco));opcoes("pais",CAT.map(x=>x.pais));
     chips();render();novidades();
   });
