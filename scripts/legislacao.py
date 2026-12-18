@@ -170,9 +170,10 @@ def main():
                 if k in atuais:
                     atuais[k].update({c: v for c, v in it.items() if v})
                 else:
-                    it.update({"id": k, "visto_em": hoje})
                     if not it["data"]:
                         it["data"] = hoje
+                    # na primeira carga nada é "novo": usa a própria data do ato
+                    it.update({"id": k, "visto_em": it["data"] if primeira else hoje})
                     atuais[k] = it
         except Exception as e:  # noqa: BLE001
             status[nome] = f"erro: {str(e)[:150]}"
