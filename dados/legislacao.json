@@ -1,10 +1,65 @@
 {
- "atualizado_em": "18/12/2026 14:28",
+ "atualizado_em": "18/12/2026 17:40",
  "status": {
-  "Receita Federal": "erro: HTTPSConnectionPool(host='normas.receita.fazenda.gov.br', port=443): Max retries exceeded with url: /api/indexacao/ato/pesquisar (Caused by ConnectTim",
-  "SEFAZ-GO": "erro: HTTPSConnectionPool(host='goias.gov.br', port=443): Max retries exceeded with url: /economia/categoria/institucional/legislacao/tributaria/feed/ (Caus"
+  "Receita Federal": "ok (53)",
+  "SEFAZ-GO": "ok (23)"
  },
  "atos": [
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Declaratório Interpretativo",
+   "titulo": "Ato Declaratório Interpretativo RFB nº 9, de 10/12/2026",
+   "resumo": "Dispõe sobre a manutenção da eficácia de atos declaratórios executivos de habilitação e coabilitação e das autorizações para aquisição de veículos nas hipóteses que especifica, para fins de fruição dos benefícios fiscais e regimes especiais de tributação disciplinados pela legislação da Contribuição sobre Bens e Serviços e do Imposto Seletivo.",
+   "data": "2026-12-18",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155228",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "id": "rfb:155228",
+   "visto_em": "2026-12-18"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Portaria",
+   "titulo": "Portaria MF nº 3709, de 16/12/2026",
+   "resumo": "Aprova o Regimento Interno da Secretaria Especial da Receita Federal do Brasil do Ministério da Fazenda.",
+   "data": "2026-12-17",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155227",
+   "orgao": "Ministério da Fazenda",
+   "id": "rfb:155227",
+   "visto_em": "2026-12-18"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Portaria Conjunta",
+   "titulo": "Portaria Conjunta MF/CGIBS nº 17, de 17/12/2026",
+   "resumo": "Define e divulga os percentuais aplicáveis, no ano de 2027, para cálculo do crédito presumido da Contribuição Social sobre Bens e Serviços - CBS e do Imposto sobre Bens e Serviços - IBS, nas aquisições de bens e serviços de produtor rural ou de produtor rural integrado, não contribuintes.",
+   "data": "2026-12-17",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155225",
+   "orgao": "Ministério da Fazenda / Comitê Gestor do Imposto sobre Bens e Serviços",
+   "id": "rfb:155225",
+   "visto_em": "2026-12-18"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Portaria Conjunta",
+   "titulo": "Portaria Conjunta MF/CGIBS nº 16, de 16/12/2026",
+   "resumo": "Define e divulga os percentuais aplicáveis no ano de 2027 para cálculo do crédito presumido da Contribuição Social sobre Bens e Serviços - CBS e do Imposto sobre Bens e Serviços - IBS nas aquisições de serviço de transporte de carga de transportador autônomo pessoa física não contribuinte ou inscrito como microempreendedor individual - MEI.",
+   "data": "2026-12-17",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155226",
+   "orgao": "Ministério da Fazenda / Comitê Gestor do Imposto sobre Bens e Serviços",
+   "id": "rfb:155226",
+   "visto_em": "2026-12-18"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Técnico Conjunto",
+   "titulo": "Ato Técnico Conjunto Sufis/CGIBS nº 16, de 15/12/2026",
+   "resumo": "Dispõe sobre a aprovação, pela Secretaria Especial da Receita Federal do Brasil - RFB e pelo Comitê Gestor do Imposto sobre Bens e Serviços - CGIBS, da documentação técnica da Nota Fiscal Eletrônica - NFe, modelo 55, e da Nota Fiscal de Consumidor Eletrônica - NFC-e, modelo 65.",
+   "data": "2026-12-17",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155223",
+   "orgao": "Subsecretaria de Fiscalização / Comitê Gestor do Imposto sobre Bens e Serviços",
+   "id": "rfb:155223",
+   "visto_em": "2026-12-18"
+  },
   {
    "fonte": "Receita Federal",
    "tipo": "Ato Conjunto",
