@@ -1,8 +1,8 @@
 {
- "atualizado_em": "18/12/2026 22:26",
+ "atualizado_em": "19/12/2026 12:31",
  "status": {
-  "Receita Federal": "ok (53)",
-  "SEFAZ-GO": "ok (23)"
+  "Receita Federal": "ok (52)",
+  "SEFAZ-GO": "erro: 403 Client Error: Forbidden for url: https://goias.gov.br/economia/categoria/institucional/legislacao/tributaria/feed/"
  },
  "atos": [
   {
