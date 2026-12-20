@@ -1,6 +1,7 @@
 """
 Atualiza dados/legislacao.json com os atos novos da Receita Federal (sistema Normas)
-e da SEFAZ-GO (páginas mensais de legislação tributária). Roda pelo GitHub Actions.
+e da SEFAZ-GO (páginas mensais de legislação tributária) e da Prefeitura de Goiânia
+(leis, decretos e Diário Oficial, só o que é fiscal: goiania.py). Roda pelo GitHub Actions.
 Mesma lógica do robô de alertas do Telegram (repositório Alertas_Telegram).
 """
 import datetime as dt
@@ -13,6 +14,8 @@ import urllib.parse
 
 import requests
 from bs4 import BeautifulSoup
+
+from goiania import goiania as ler_goiania
 
 ARQ = "dados/legislacao.json"
 DIAS_GUARDADOS = 120
@@ -28,7 +31,7 @@ def hoje_br():
     return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
 
 
-def limpar(txt, n=700):
+def limpar(txt, n=1500):
     txt = html.unescape(re.sub(r"<[^>]+>", " ", txt or ""))
     txt = re.sub(r"\s+", " ", txt).strip()
     return txt if len(txt) <= n else txt[: n - 1].rsplit(" ", 1)[0] + "…"
@@ -151,6 +154,17 @@ def sefaz_go(n_paginas):
     return itens
 
 
+# ------------------------------------------------------------------ Goiânia
+def goiania(est):
+    itens = {}
+    for k, a in ler_goiania(S, est, hoje_br(), dias=DIAS_GUARDADOS, limite_total=540).items():
+        itens[k] = {"fonte": "Goiânia", "tipo": a["titulo"].split(" nº ")[0], "titulo": a["titulo"],
+                    "resumo": a["resumo"], "data": a["quando"], "link": a["link"],
+                    "orgao": "Secretaria Municipal da Fazenda de Goiânia" if "Fazenda" in a["unidade"] else a["unidade"],
+                    "trecho": a["trecho"]}
+    return itens
+
+
 def main():
     try:
         with open(ARQ, encoding="utf-8") as f:
@@ -161,8 +175,11 @@ def main():
     atuais = {a["id"]: a for a in base["atos"]}
     hoje = hoje_br().isoformat()
     status = {}
+    diarios = {"dom_lidos": base.get("dom_lidos", [])}
+    estreia_goiania = not any(a["fonte"] == "Goiânia" for a in base["atos"])
     for nome, func in (("Receita Federal", lambda: receita(60 if primeira else 10)),
-                       ("SEFAZ-GO", lambda: sefaz_go(12 if primeira else 6))):
+                       ("SEFAZ-GO", lambda: sefaz_go(12 if primeira else 6)),
+                       ("Goiânia", lambda: goiania(diarios))):
         try:
             itens = func()
             status[nome] = f"ok ({len(itens)})"
@@ -173,7 +190,7 @@ def main():
                     if not it["data"]:
                         it["data"] = hoje
                     # na primeira carga nada é "novo": usa a própria data do ato
-                    it.update({"id": k, "visto_em": it["data"] if primeira else hoje})
+                    it.update({"id": k, "visto_em": it["data"] if primeira or (nome == "Goiânia" and estreia_goiania) else hoje})
                     atuais[k] = it
         except Exception as e:  # noqa: BLE001
             status[nome] = f"erro: {str(e)[:150]}"
@@ -181,7 +198,7 @@ def main():
     atos = [a for a in atuais.values() if a["data"] >= limite]
     atos.sort(key=lambda a: (a["data"], a["visto_em"], a["titulo"]), reverse=True)
     base = {"atualizado_em": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%d/%m/%Y %H:%M"),
-            "status": status, "atos": atos}
+            "status": status, "dom_lidos": diarios["dom_lidos"], "atos": atos}
     os.makedirs("dados", exist_ok=True)
     with open(ARQ, "w", encoding="utf-8") as f:
         json.dump(base, f, ensure_ascii=False, indent=1)

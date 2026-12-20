@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Novidades da legislação | Herbert Lemos</title>
-<meta name="description" content="Novidades da legislação tributária: atos da Receita Federal e da SEFAZ-GO atualizados várias vezes por dia.">
+<meta name="description" content="Novidades da legislação tributária: atos da Receita Federal, da SEFAZ-GO e da Prefeitura de Goiânia atualizados várias vezes por dia.">
 <meta property="og:title" content="Novidades da legislação | Herbert Lemos">
-<meta property="og:description" content="Atos novos da Receita Federal e da SEFAZ-GO, atualizados várias vezes por dia.">
+<meta property="og:description" content="Atos novos da Receita Federal, da SEFAZ-GO e da Prefeitura de Goiânia, atualizados várias vezes por dia.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/logo.webp">
 <meta name="theme-color" content="#000000">
@@ -87,8 +87,8 @@
   .numeros div b{display:block;font-size:2rem;font-weight:700;line-height:1}
   .numeros div span{color:var(--cinza);font-size:.88rem}
   .abas{position:sticky;top:76px;z-index:30;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
-  .abas .wrap{display:flex;gap:6px}
-  .abas button{background:none;border:0;color:var(--cinza);font:inherit;font-weight:600;padding:16px 14px;cursor:pointer;border-bottom:2px solid transparent}
+  .abas .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .abas button{background:none;border:0;color:var(--cinza);font:inherit;font-weight:600;padding:16px 14px;cursor:pointer;white-space:nowrap;flex:none;border-bottom:2px solid transparent}
   .abas button.on{color:#fff;border-color:var(--azul)}
   .conteudo{padding:34px 0 70px}
   .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -142,6 +142,7 @@
   .ato:hover{border-color:var(--azul)}
   .ato .orig{grid-row:span 3;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:.72rem;letter-spacing:.02em}
   .orig.rfb{background:rgba(12,192,223,.14);color:var(--azul)}
+  .orig.gyn{background:rgba(255,204,0,.14);color:#ffd60a}
   .orig.go{background:rgba(52,199,89,.14);color:#4cd17a}
   .ato h3{font-size:1.02rem;font-weight:600;line-height:1.35}
   .ato h3 a:hover{color:var(--azul)}
@@ -183,7 +184,7 @@
   <div class="wrap">
     <span class="selo-novo">Atualizado várias vezes por dia</span>
     <h1>Novidades da <em>legislação</em></h1>
-    <p>Os atos novos da Receita Federal e da Secretaria da Economia de Goiás (SEFAZ-GO), reunidos num só lugar: instruções normativas, soluções de consulta, decretos, leis e mais. Clique em um ato para ler o texto oficial.</p>
+    <p>Os atos novos da Receita Federal, da Secretaria da Economia de Goiás (SEFAZ-GO) e da Prefeitura de Goiânia, reunidos num só lugar: instruções normativas, soluções de consulta, decretos, leis e mais. Clique em um ato para ler o texto oficial.</p>
     <div class="numeros" id="numeros"></div>
   </div>
 </section>
@@ -192,12 +193,13 @@
   <button class="on" data-f="">Todas</button>
   <button data-f="Receita Federal">Receita Federal</button>
   <button data-f="SEFAZ-GO">SEFAZ-GO</button>
+  <button data-f="Goiânia">Goiânia</button>
 </div></div>
 
 <section class="conteudo" style="padding-top:34px">
   <div class="wrap">
     <div class="filtros">
-      <input class="busca" id="q" type="search" placeholder="Procure: IRRF, ICMS, Simples Nacional, MEI, IBS…" oninput="render()">
+      <input class="busca" id="q" type="search" placeholder="Procure: IRRF, ICMS, ISS, Simples Nacional, MEI, IBS…" oninput="render()">
       <select id="tipo" onchange="render()" aria-label="Tipo de ato"><option value="">Todos os tipos</option></select>
       <select id="periodo" onchange="render()" aria-label="Período">
         <option value="7">Últimos 7 dias</option>
@@ -207,7 +209,7 @@
     </div>
     <div class="cont" id="cont"></div>
     <div class="lista" id="lista"><div class="vazio">Carregando…</div></div>
-    <p class="aviso">Lista montada automaticamente a partir do sistema Normas da Receita Federal e do site da Secretaria da Economia de Goiás. Atos de alfândegas e delegacias regionais sobre empresas específicas ficam de fora. O texto oficial é sempre o publicado pelo órgão.</p>
+    <p class="aviso">Lista montada automaticamente a partir do sistema Normas da Receita Federal, do site da Secretaria da Economia de Goiás e do site e Diário Oficial da Prefeitura de Goiânia (só os atos de interesse fiscal). Atos de alfândegas e delegacias regionais sobre empresas específicas ficam de fora. O texto oficial é sempre o publicado pelo órgão.</p>
   </div>
 </section>
 </main>
@@ -255,17 +257,17 @@
     const q=norm(document.getElementById("q").value).split(/\s+/).filter(Boolean);
     const tipo=document.getElementById("tipo").value, dias=+document.getElementById("periodo").value;
     const limite=new Date(Date.parse(hojeISO())-dias*864e5).toISOString().slice(0,10);
-    const r=ATOS.filter(a=>a.data>=limite&&(!fonteSel||a.fonte===fonteSel)&&(!tipo||a.tipo===tipo)&&q.every(t=>norm([a.titulo,a.resumo,a.tipo,a.orgao].join(" ")).includes(t)));
+    const r=ATOS.filter(a=>a.data>=limite&&(!fonteSel||a.fonte===fonteSel)&&(!tipo||a.tipo===tipo)&&q.every(t=>norm([a.titulo,a.resumo,a.trecho,a.tipo,a.orgao].join(" ")).includes(t)));
     document.getElementById("cont").textContent=`${r.length} ${r.length===1?"ato":"atos"} encontrados`;
     if(!r.length){document.getElementById("lista").innerHTML='<div class="vazio">Nenhum ato encontrado com esses filtros.</div>';return}
     let html="",ultimo="";
     for(const a of r){
       if(a.data!==ultimo){html+=`<div class="data-grupo">${rotulo(a.data)}</div>`;ultimo=a.data}
-      const rfb=a.fonte==="Receita Federal";
+      const [cls,sig]={"Receita Federal":["rfb","RFB"],"Goiânia":["gyn","GYN"]}[a.fonte]||["go","GO"];
       html+=`<article class="ato">
-        <span class="orig ${rfb?"rfb":"go"}">${rfb?"RFB":"GO"}</span>
+        <span class="orig ${cls}">${sig}</span>
         <h3><a href="${esc(okUrl(a.link))}" target="_blank" rel="noopener">${esc(a.titulo)} ↗</a></h3>
-        ${a.resumo?`<p>${esc(a.resumo)}</p>`:""}
+        ${a.resumo?`<p>${esc(a.resumo.length>700?a.resumo.slice(0,699)+"…":a.resumo)}</p>`:""}
         <div class="meta">
           ${a.visto_em===hojeISO()?'<span class="tag novo">Novo</span>':""}
           <span class="tag">${esc(a.tipo)}</span>
@@ -279,7 +281,7 @@
     ATOS=d.atos||[];
     const h=hojeISO(), sem=new Date(Date.parse(h)-7*864e5).toISOString().slice(0,10);
     const s=ATOS.filter(a=>a.data>=sem);
-    document.getElementById("numeros").innerHTML=`<div><b>${s.filter(a=>a.fonte==="Receita Federal").length}</b><span>atos da Receita em 7 dias</span></div><div><b>${s.filter(a=>a.fonte==="SEFAZ-GO").length}</b><span>atos da SEFAZ-GO em 7 dias</span></div>${d.atualizado_em?`<div><b>${esc(d.atualizado_em.slice(11))}</b><span>última verificação (${esc(d.atualizado_em.slice(0,5))})</span></div>`:""}`;
+    document.getElementById("numeros").innerHTML=`<div><b>${s.filter(a=>a.fonte==="Receita Federal").length}</b><span>atos da Receita em 7 dias</span></div><div><b>${s.filter(a=>a.fonte==="SEFAZ-GO").length}</b><span>atos da SEFAZ-GO em 7 dias</span></div><div><b>${ATOS.filter(a=>a.fonte==="Goiânia").length}</b><span>atos de Goiânia em 4 meses</span></div>${d.atualizado_em?`<div><b>${esc(d.atualizado_em.slice(11))}</b><span>última verificação (${esc(d.atualizado_em.slice(0,5))})</span></div>`:""}`;
     const sel=document.getElementById("tipo");
     [...new Set(ATOS.map(a=>a.tipo))].sort().forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;sel.appendChild(o)});
     render();

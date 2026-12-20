@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/legislacao.py", ".github/workflows/legislacao.yml"]
+    paths: ["scripts/legislacao.py", "scripts/goiania.py", ".github/workflows/legislacao.yml"]
 
 permissions:
   contents: write
@@ -19,12 +19,13 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install requests beautifulsoup4 lxml
+      - run: python -m pip install requests beautifulsoup4 lxml pymupdf
       - run: python scripts/legislacao.py
       - name: Salvar
         run: |
