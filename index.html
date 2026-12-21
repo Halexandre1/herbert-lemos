@@ -207,7 +207,7 @@
      Cada seção ocupa a tela inteira e a página encaixa na próxima ao rolar.
      Só liga em telas grandes; no celular a rolagem continua livre. */
   .pontos,.proximo{display:none}
-  @media (min-width:961px) and (min-height:620px){
+  @media (min-width:961px) and (min-height:480px){
     html{scroll-snap-type:y mandatory;scroll-padding-top:0}
     main > section{scroll-snap-align:start;scroll-snap-stop:always;min-height:100vh;
       display:flex;flex-direction:column;justify-content:center;padding:96px 0 80px}
@@ -248,6 +248,33 @@
     .proximo svg{animation:quica 1.8s ease-in-out infinite}
     .proximo.some{opacity:0;pointer-events:none}
     @keyframes quica{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  }
+  /* ========== JANELAS BAIXAS (até 619px de altura, ex.: monitor com barras) ========== */
+  @media (min-width:961px) and (min-height:480px) and (max-height:619px){
+    main > section{padding:84px 0 62px}
+    main > section .tit{font-size:clamp(1.7rem,4.6vh,2.3rem)}
+    #como-funciona .intro,#servicos .intro{display:none}
+    .passos{margin-top:34px}
+    .passo{padding-top:30px}
+    .passo svg{width:34px;height:34px;margin:6px 0 12px}
+    .passo h3{font-size:1.2rem;margin-bottom:6px}
+    .passo p{font-size:.93rem;line-height:1.55}
+    .sobre .wrap{padding:84px 0 62px}
+    .sobre h2{font-size:clamp(1.7rem,5vh,2.4rem)}
+    .sobre p{font-size:.97rem;margin:14px 0 8px}
+    .sobre li{padding:6px 0;font-size:.93rem}
+    .sobre ul{margin-bottom:18px}
+    .sobre .btn{padding:11px 22px}
+    .serv-grade{margin-top:26px!important}
+    .trilho .serv{padding:20px 22px}
+    .trilho .serv svg{width:30px;height:30px;margin-bottom:10px}
+    .trilho .serv p{font-size:.88rem;line-height:1.5}
+    .trilho .serv.destaque .selo{font-size:2.4rem;margin:0 0 6px}
+    .trilho .serv.destaque p{margin-bottom:12px}
+    .hero-texto{padding:96px 0 84px}
+    .hero h1 em{margin-top:8px}
+    .hero p{margin:14px 0 22px;font-size:.98rem}
+    .hero .btn{padding:12px 22px}
   }
   /* ========== ROLAGEM EM "SLIDES" (celular e tablet) ==========
      Layout compacto para cada seção caber em uma tela; serviços viram carrossel. */
