@@ -134,24 +134,24 @@
     body{padding-bottom:50px}
     .wpp{bottom:66px;width:52px;height:52px}
   }
-  /* ===== ilustração do topo ===== */
-  .ilustra-box{position:absolute;right:max(3%,calc((100vw - 1160px)/2));top:110px;width:min(34vw,380px);z-index:1;pointer-events:none}
-  .ilustra{width:100%;height:auto;display:block;overflow:visible}
-  .rb-flutua,.lv-flutua{animation:flutua 5s ease-in-out infinite}
-  .rb-pisca{animation:pisca 2.4s ease-in-out infinite}
-  .rb-olhos{transform-origin:200px 154px;animation:piscar 5s infinite}
-  .rb-ondas{animation:ondas 2.4s ease-in-out infinite}
-  .rb-braco-d{transform-origin:295px 240px;animation:acena 5s ease-in-out infinite}
-  .lv-s1{animation:sobe 6s ease-in-out infinite}.lv-s2{animation:sobe 7s ease-in-out infinite 1s}.lv-s3{animation:sobe 8s ease-in-out infinite 2s}
+  /* ===== ilustração do topo (parada, dentro do círculo, como a foto da página inicial) ===== */
+  .topo-radar.com-ilustra::before,.topo-radar.com-ilustra::after{display:none}
+  .ilustra-box{position:absolute;right:max(2%,calc((100vw - 1160px)/2 - 20px));bottom:0;width:min(36vw,440px);aspect-ratio:1;z-index:1;pointer-events:none;
+    display:flex;align-items:flex-end;justify-content:center}
+  .ilustra-box::before{content:"";position:absolute;width:100%;aspect-ratio:1;border-radius:50%;left:0;top:4%;
+    background:radial-gradient(circle,rgba(12,192,223,.30),rgba(12,192,223,.06) 55%,transparent 70%)}
+  .ilustra-box::after{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;left:6%;top:10%;border:1px solid rgba(12,192,223,.32)}
+  .ilustra{position:relative;z-index:1;width:78%;height:auto;display:block;overflow:visible;
+    -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 99%);mask-image:linear-gradient(to bottom,#000 70%,transparent 99%)}
+  .rb-pisca{animation:pisca 3s ease-in-out infinite}
+  .rb-olhos{transform-origin:200px 154px;animation:piscar 6s infinite}
+  .rb-ondas{animation:ondas 3s ease-in-out infinite}
   .rb-aro,.lv-aro{filter:drop-shadow(0 0 10px rgba(12,192,223,.55))}
-  @keyframes flutua{50%{transform:translateY(-10px)}}
-  @keyframes pisca{50%{opacity:.35}}
+  @keyframes pisca{50%{opacity:.4}}
   @keyframes piscar{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-  @keyframes ondas{0%,100%{opacity:.25}50%{opacity:1}}
-  @keyframes acena{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(4deg)}92%{transform:rotate(-10deg)}}
-  @keyframes sobe{50%{transform:translateY(-12px)}}
+  @keyframes ondas{0%,100%{opacity:.3}50%{opacity:1}}
   .topo-radar .wrap{position:relative;z-index:2}
-  @media (max-width:1240px){.ilustra-box{width:24vw;top:92px}}
+  @media (max-width:1240px){.ilustra-box{width:25vw;top:86px;bottom:auto}}
   @media (max-width:980px){.ilustra-box{display:none}}
   @media (prefers-reduced-motion:reduce){.ilustra *{animation:none!important}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -200,16 +200,14 @@
 
 
 <main>
-<section class="topo-radar" style="padding-bottom:40px">
+<section class="topo-radar com-ilustra" style="padding-bottom:40px">
   <div class="ilustra-box" aria-hidden="true"><svg class="ilustra" viewBox="0 0 400 420" role="img" aria-label="Livro de leis com o emblema HAlexandre">
   <defs>
     <radialGradient id="lvBrilho" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#0cc0df" stop-opacity=".26"/><stop offset="1" stop-color="#0cc0df" stop-opacity="0"/></radialGradient>
     <linearGradient id="lvCapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23262c"/><stop offset="1" stop-color="#0f1013"/></linearGradient>
     <clipPath id="lvEmb"><circle cx="212" cy="188" r="50"/></clipPath>
   </defs>
-  <circle cx="205" cy="215" r="190" fill="url(#lvBrilho)"/>
-  <ellipse cx="205" cy="398" rx="110" ry="10" fill="#0cc0df" opacity=".12"/>
-  <g class="lv-flutua">
+  <g>
     <!-- páginas (lateral) -->
     <path d="M112 76 L300 76 L314 90 L314 368 L300 354 L112 354 Z" fill="#e9ecef"/>
     <g stroke="#c4c9cf" stroke-width="1.2"><line x1="302" y1="84" x2="302" y2="356"/><line x1="306" y1="88" x2="306" y2="360"/><line x1="310" y1="92" x2="310" y2="364"/></g>
@@ -230,9 +228,9 @@
   </g>
   <!-- símbolos flutuando -->
   <g font-family="Playfair Display,Georgia,serif" font-style="italic" fill="#0cc0df">
-    <text x="330" y="120" font-size="40" class="lv-s1">§</text>
-    <text x="58" y="200" font-size="30" opacity=".7" class="lv-s2">§</text>
-    <text x="340" y="300" font-size="24" opacity=".5" class="lv-s3">§</text>
+    <text x="330" y="120" font-size="40">§</text>
+    <text x="58" y="200" font-size="30" opacity=".7">§</text>
+    <text x="340" y="300" font-size="24" opacity=".5">§</text>
   </g>
   <!-- balança pequena -->
   <g stroke="#0cc0df" stroke-width="2.5" fill="none" stroke-linecap="round" class="lv-balanca" opacity=".85">

@@ -147,22 +147,22 @@
     body{padding-bottom:50px}
     .wpp{bottom:66px;width:52px;height:52px}
   }
-  /* ===== ilustração do topo ===== */
-  .ilustra-box{position:absolute;right:max(3%,calc((100vw - 1160px)/2));top:110px;width:min(34vw,380px);z-index:1;pointer-events:none}
-  .ilustra{width:100%;height:auto;display:block;overflow:visible}
-  .rb-flutua,.lv-flutua{animation:flutua 5s ease-in-out infinite}
-  .rb-pisca{animation:pisca 2.4s ease-in-out infinite}
-  .rb-olhos{transform-origin:200px 154px;animation:piscar 5s infinite}
-  .rb-ondas{animation:ondas 2.4s ease-in-out infinite}
-  .rb-braco-d{transform-origin:295px 240px;animation:acena 5s ease-in-out infinite}
-  .lv-s1{animation:sobe 6s ease-in-out infinite}.lv-s2{animation:sobe 7s ease-in-out infinite 1s}.lv-s3{animation:sobe 8s ease-in-out infinite 2s}
+  /* ===== ilustração do topo (parada, dentro do círculo, como a foto da página inicial) ===== */
+  .topo-radar.com-ilustra::before,.topo-radar.com-ilustra::after{display:none}
+  .ilustra-box{position:absolute;right:max(2%,calc((100vw - 1160px)/2 - 20px));bottom:0;width:min(36vw,440px);aspect-ratio:1;z-index:1;pointer-events:none;
+    display:flex;align-items:flex-end;justify-content:center}
+  .ilustra-box::before{content:"";position:absolute;width:100%;aspect-ratio:1;border-radius:50%;left:0;top:4%;
+    background:radial-gradient(circle,rgba(12,192,223,.30),rgba(12,192,223,.06) 55%,transparent 70%)}
+  .ilustra-box::after{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;left:6%;top:10%;border:1px solid rgba(12,192,223,.32)}
+  .ilustra{position:relative;z-index:1;width:78%;height:auto;display:block;overflow:visible;
+    -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 99%);mask-image:linear-gradient(to bottom,#000 70%,transparent 99%)}
+  .rb-pisca{animation:pisca 3s ease-in-out infinite}
+  .rb-olhos{transform-origin:200px 154px;animation:piscar 6s infinite}
+  .rb-ondas{animation:ondas 3s ease-in-out infinite}
   .rb-aro,.lv-aro{filter:drop-shadow(0 0 10px rgba(12,192,223,.55))}
-  @keyframes flutua{50%{transform:translateY(-10px)}}
-  @keyframes pisca{50%{opacity:.35}}
+  @keyframes pisca{50%{opacity:.4}}
   @keyframes piscar{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-  @keyframes ondas{0%,100%{opacity:.25}50%{opacity:1}}
-  @keyframes acena{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(4deg)}92%{transform:rotate(-10deg)}}
-  @keyframes sobe{50%{transform:translateY(-12px)}}
+  @keyframes ondas{0%,100%{opacity:.3}50%{opacity:1}}
   .topo-radar .wrap{position:relative;z-index:2}
   @media (max-width:980px){.ilustra-box{display:none}}
   @media (prefers-reduced-motion:reduce){.ilustra *{animation:none!important}}
@@ -195,16 +195,14 @@
 
 
 <main>
-<section class="topo-radar" style="padding-bottom:40px">
+<section class="topo-radar com-ilustra" style="padding-bottom:40px">
   <div class="ilustra-box" aria-hidden="true"><svg class="ilustra" viewBox="0 0 400 420" role="img" aria-label="Robozinho com o emblema HAlexandre">
   <defs>
     <radialGradient id="rbBrilho" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#0cc0df" stop-opacity=".28"/><stop offset="1" stop-color="#0cc0df" stop-opacity="0"/></radialGradient>
     <linearGradient id="rbCorpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262c"/><stop offset="1" stop-color="#121317"/></linearGradient>
     <clipPath id="rbEmb"><circle cx="200" cy="278" r="44"/></clipPath>
   </defs>
-  <circle cx="200" cy="230" r="190" fill="url(#rbBrilho)"/>
-  <ellipse cx="200" cy="402" rx="92" ry="10" fill="#0cc0df" opacity=".12" class="rb-sombra"/>
-  <g class="rb-flutua">
+  <g>
     <!-- antena -->
     <line x1="200" y1="62" x2="200" y2="96" stroke="#3a3d44" stroke-width="6" stroke-linecap="round"/>
     <circle cx="200" cy="54" r="11" fill="#0cc0df" class="rb-pisca"/>
@@ -224,7 +222,7 @@
     <image href="assets/logo.webp" x="152" y="226" width="96" height="116" clip-path="url(#rbEmb)" preserveAspectRatio="xMidYMid slice"/>
     <!-- braços -->
     <g class="rb-braco-e"><rect x="88" y="236" width="34" height="84" rx="17" fill="url(#rbCorpo)" stroke="#3a3d44" stroke-width="3"/><circle cx="105" cy="326" r="13" fill="#26282d"/></g>
-    <g class="rb-braco-d"><rect x="278" y="236" width="34" height="84" rx="17" fill="url(#rbCorpo)" stroke="#3a3d44" stroke-width="3"/><circle cx="295" cy="326" r="13" fill="#26282d"/></g>
+    <g><rect x="278" y="236" width="34" height="84" rx="17" fill="url(#rbCorpo)" stroke="#3a3d44" stroke-width="3"/><circle cx="295" cy="326" r="13" fill="#26282d"/></g>
     <!-- pernas -->
     <rect x="154" y="344" width="30" height="34" rx="12" fill="#26282d"/><rect x="216" y="344" width="30" height="34" rx="12" fill="#26282d"/>
   </g>
