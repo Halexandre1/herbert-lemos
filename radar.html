@@ -147,15 +147,9 @@
     body{padding-bottom:50px}
     .wpp{bottom:66px;width:52px;height:52px}
   }
-  /* ===== ilustração do topo (parada, dentro do círculo, como a foto da página inicial) ===== */
-  .topo-radar.com-ilustra::before,.topo-radar.com-ilustra::after{display:none}
-  .ilustra-box{position:absolute;right:max(2%,calc((100vw - 1160px)/2 - 20px));bottom:0;width:min(36vw,440px);aspect-ratio:1;z-index:1;pointer-events:none;
-    display:flex;align-items:flex-end;justify-content:center}
-  .ilustra-box::before{content:"";position:absolute;width:100%;aspect-ratio:1;border-radius:50%;left:0;top:4%;
-    background:radial-gradient(circle,rgba(12,192,223,.30),rgba(12,192,223,.06) 55%,transparent 70%)}
-  .ilustra-box::after{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;left:6%;top:10%;border:1px solid rgba(12,192,223,.32)}
-  .ilustra{position:relative;z-index:1;width:78%;height:auto;display:block;overflow:visible;
-    -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 99%);mask-image:linear-gradient(to bottom,#000 70%,transparent 99%)}
+  /* ===== ilustração do topo: dentro do círculo do canto, no lugar de sempre ===== */
+  .ilustra-box{position:absolute;right:24px;top:86px;width:230px;z-index:1;pointer-events:none}
+  .ilustra{width:100%;height:auto;display:block;overflow:visible}
   .rb-pisca{animation:pisca 3s ease-in-out infinite}
   .rb-olhos{transform-origin:200px 154px;animation:piscar 6s infinite}
   .rb-ondas{animation:ondas 3s ease-in-out infinite}
@@ -195,7 +189,7 @@
 
 
 <main>
-<section class="topo-radar com-ilustra" style="padding-bottom:40px">
+<section class="topo-radar" style="padding-bottom:40px">
   <div class="ilustra-box" aria-hidden="true"><svg class="ilustra" viewBox="0 0 400 420" role="img" aria-label="Robozinho com o emblema HAlexandre">
   <defs>
     <radialGradient id="rbBrilho" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#0cc0df" stop-opacity=".28"/><stop offset="1" stop-color="#0cc0df" stop-opacity="0"/></radialGradient>
