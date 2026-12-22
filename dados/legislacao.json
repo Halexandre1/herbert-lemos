@@ -1,7 +1,7 @@
 {
- "atualizado_em": "22/12/2026 14:38",
+ "atualizado_em": "22/12/2026 20:56",
  "status": {
-  "Receita Federal": "ok (40)",
+  "Receita Federal": "ok (42)",
   "SEFAZ-GO": "ok (27)",
   "Goiânia": "ok (4)"
  },
@@ -87,9 +87,32 @@
   "do_20261216_000008925.pdf",
   "do_20261217_000008926.pdf",
   "do_20261218_000008927.pdf",
-  "do_20261221_000008928.pdf"
+  "do_20261221_000008928.pdf",
+  "do_20261222_000008929.pdf"
  ],
  "atos": [
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Nota",
+   "titulo": "Nota Copes nº 337, de 09/12/2025",
+   "resumo": "e-Dossiê 10265.499947/2025-75 Assunto: Dispensa de Análise de Impacto Regulatório (AIR) da Instrução Normativa que altera a Instrução Normativa RFB nº 1.680/2016, adequando a legislação brasileira à versão atualizada do Common Reporting Standard – CRS, aprovada por meio do do Adendo ao Acordo Multilateral entre Autoridades Competentes sobre o Intercâmbio Automático de Informações Financeiras (Multilateral Competent Authority Agreement – MCAA – CRS.",
+   "data": "2026-12-22",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155307",
+   "orgao": "Coordenação-Geral de Programação e Estudos",
+   "id": "rfb:155307",
+   "visto_em": "2026-12-22"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Nota",
+   "titulo": "Nota Copes nº 281, de 13/11/2025",
+   "resumo": "e-Dossiê 10265.468676 2025-14 Assunto: Dispensa de Análise de Impacto Regulatório (AIR) da Instrução Normativa que atualiza e substitui a Instrução Normativa RFB nº 1.888/2019, incorporando as regras e conceitos do Crypto Asset Reporting Framework (CARF) desenvolvido pela Organização para Cooperação e Desenvolvimento Econômico (OCDE), denominada doravante de Declaração de Criptoativos (DeCripto).",
+   "data": "2026-12-22",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155306",
+   "orgao": "Coordenação-Geral de Programação e Estudos",
+   "id": "rfb:155306",
+   "visto_em": "2026-12-22"
+  },
   {
    "fonte": "Receita Federal",
    "tipo": "Ato Declaratório Executivo",
