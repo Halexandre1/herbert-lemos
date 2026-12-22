@@ -115,6 +115,19 @@
   .dia i{font-family:var(--serif);color:var(--cinza);font-size:1.05rem}
   .dica{font-size:.88rem;color:#d9f6fb;background:rgba(12,192,223,.1);border-left:3px solid var(--azul);border-radius:8px;padding:10px 12px}
   .vazio{color:var(--cinza);text-align:center;padding:60px 10px}
+  .rk-intro{color:var(--cinza);max-width:760px;margin-bottom:20px}
+  .rk-intro a{color:var(--azul)}
+  .rk-lista{display:flex;flex-direction:column;gap:10px}
+  .rk{background:var(--grafite);border:1px solid var(--linha);border-radius:16px;padding:14px 20px;display:grid;grid-template-columns:44px 1fr auto;gap:4px 16px;align-items:center;transition:border-color .25s}
+  .rk:hover{border-color:var(--azul)}
+  .rk .pos{font-size:1.3rem;font-weight:700;color:var(--cinza);text-align:center;grid-row:span 2}
+  .rk .nm{font-weight:600;font-size:1.05rem}
+  .rk .nt{font-size:1.6rem;font-weight:700;color:var(--azul);grid-row:span 2;text-align:right}
+  .rk .ds{font-size:.82rem;color:var(--cinza);display:flex;flex-wrap:wrap;gap:4px 12px}
+  .rk .barra{grid-column:2/4;height:4px;background:#1c1e22;border-radius:4px;overflow:hidden}
+  .rk .barra i{display:block;height:100%;background:var(--azul)}
+  .rk-sub{font-size:1.3rem;font-weight:700;margin:36px 0 14px}
+  .mud{font-size:.9rem;color:#d9f6fb;background:rgba(12,192,223,.1);border-left:3px solid var(--azul);border-radius:8px;padding:10px 14px;margin-bottom:16px}
   .aviso{color:var(--cinza);font-size:.82rem;margin-top:40px;text-align:center}
   @media (max-width:760px){.topo-radar{padding:120px 0 30px}.abas{top:68px}.topo-radar::before,.topo-radar::after{display:none}}
 
@@ -175,6 +188,7 @@
 <div class="abas"><div class="wrap">
   <button id="tab-cat" class="on" onclick="aba('cat')">Catálogo de ferramentas</button>
   <button id="tab-nov" onclick="aba('nov')">Novidades do dia</button>
+  <button id="tab-ranking" onclick="aba('ranking')">Ranking das IAs</button>
 </div></div>
 
 <section class="conteudo" style="padding-top:34px">
@@ -195,7 +209,9 @@
       <div class="grade" id="grade"><div class="vazio">Carregando…</div></div>
     </div>
     <div id="nov" hidden></div>
-    <p class="aviso">Resumos gerados com IA a partir de fontes públicas. Confira sempre o link original antes de usar uma ferramenta.</p>
+    <div id="ranking" hidden></div>
+    <p class="aviso">Resumos gerados com IA a partir de fontes públicas. Confira sempre o link original antes de usar uma ferramenta.<br>
+      Ranking: dados de <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener" style="color:var(--azul)">Artificial Analysis</a>.</p>
   </div>
 </section>
 </main>
@@ -228,13 +244,14 @@
   const DADOS = "/Radar_IA/";
   const EMO={"Lançamento grande":"🚀","China":"🇨🇳","Ferramenta prática":"🛠️","Vídeo":"🎬","Áudio e voz":"🎧","Imagem":"🖼️","Programação":"💻","Mercado e negócios":"📈","Texto e assistentes":"💬","Produtividade":"📊"};
   const BAND={"China":"🇨🇳","EUA":"🇺🇸","França":"🇫🇷","Brasil":"🇧🇷","Reino Unido":"🇬🇧","Alemanha":"🇩🇪","Canadá":"🇨🇦","Japão":"🇯🇵","Coreia do Sul":"🇰🇷","Israel":"🇮🇱","Emirados Árabes":"🇦🇪","Índia":"🇮🇳"};
-  let CAT=[],NOV=[],catSel="";
+  let CAT=[],NOV=[],RK=null,catSel="";
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const okUrl=u=>/^https?:\/\//.test(u||"")?u:"#";
   const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const fmt=d=>{const[a,m,dd]=(d||"").split("-");return dd?`${dd}/${m}/${a}`:""};
   function aba(t){
-    for(const x of["cat","nov"]){document.getElementById(x).hidden=x!==t;document.getElementById("tab-"+x).classList.toggle("on",x===t)}
+    for(const x of["cat","nov","ranking"]){document.getElementById(x).hidden=x!==t;document.getElementById("tab-"+x).classList.toggle("on",x===t)}
+    history.replaceState(null,"",t==="cat"?location.pathname:"#"+t);
     const topo=document.querySelector(".abas").offsetTop-76; if(scrollY>topo) scrollTo({top:topo});
   }
   function opcoes(id,valores){const s=document.getElementById(id);[...new Set(valores.filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=(BAND[v]?BAND[v]+" ":"")+v;s.appendChild(o)})}
@@ -281,13 +298,35 @@
           </div>
         </article>`).join("")}</div>`).join("");
   }
+  function linhaRk(x,max){
+    const extra=[x.empresa&&esc(x.empresa),x.pais&&(BAND[x.pais]||"🌐")+" "+esc(x.pais),x.aberto&&"🔓 aberta",
+      x.preco!=null&&"preço da API: US$ "+x.preco.toFixed(2).replace(".",","),x.lancamento&&"lançada em "+fmt(x.lancamento)].filter(Boolean);
+    return `<div class="rk" title="${esc(x.versao||x.nome)}"><div class="pos">${x.pos<=3?["🥇","🥈","🥉"][x.pos-1]:x.pos+"º"}</div>
+      <div class="nm">${esc(x.nome)}</div><div class="nt">${x.nota}</div>
+      <div class="ds">${extra.map(t=>`<span>${t}</span>`).join("")}</div>
+      <div class="barra"><i style="width:${Math.max(4,Math.round(100*x.nota/max))}%"></i></div></div>`;
+  }
+  function ranking(){
+    const el=document.getElementById("ranking");
+    if(!RK||!(RK.geral||[]).length){el.innerHTML='<div class="vazio">O ranking aparece aqui depois da próxima atualização.</div>';return}
+    const max=RK.geral[0].nota||1;
+    el.innerHTML=`<p class="rk-intro">A <a href="${esc(okUrl(RK.link))}" target="_blank" rel="noopener">Artificial Analysis</a> aplica as mesmas provas difíceis
+      (raciocínio, ciência, programação e tarefas de trabalho) em todas as IAs e dá uma nota. Quanto maior, melhor.
+      Atualizado em <b>${fmt(RK.atualizado)}</b> · ${RK.total_modelos} modelos avaliados.</p>
+      ${(RK.mudancas||[]).length?`<div class="mud">🆕 ${RK.mudancas.map(esc).join("<br>🆕 ")}</div>`:""}
+      <div class="rk-lista">${RK.geral.slice(0,15).map(x=>linhaRk(x,max)).join("")}</div>
+      ${(RK.abertos||[]).length?`<h2 class="rk-sub">🔓 Melhores abertas</h2><div class="rk-lista">${RK.abertos.map(x=>linhaRk(x,max)).join("")}</div>`:""}
+      ${(RK.china||[]).length?`<h2 class="rk-sub">🇨🇳 Melhores da China</h2><div class="rk-lista">${RK.china.map(x=>linhaRk(x,max)).join("")}</div>`:""}`;
+  }
   Promise.all([fetch(DADOS+"catalogo.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]),
-               fetch(DADOS+"novidades.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[])])
-  .then(([c,n])=>{
-    CAT=c;NOV=n;
+               fetch(DADOS+"novidades.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]),
+               fetch(DADOS+"ranking.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>null)])
+  .then(([c,n,k])=>{
+    CAT=c;NOV=n;RK=k;
     document.getElementById("numeros").innerHTML=`<div><b>${CAT.length}</b><span>ferramentas no catálogo</span></div>${NOV[0]?`<div><b>${fmt(NOV[0].dia).slice(0,5)}</b><span>última atualização</span></div>`:""}`;
     opcoes("preco",CAT.map(x=>x.preco));opcoes("pais",CAT.map(x=>x.pais));
-    chips();render();novidades();
+    chips();render();novidades();ranking();
+    const h=location.hash.slice(1);if(h==="nov"||h==="ranking")aba(h);
   });
 </script>
 </body>
