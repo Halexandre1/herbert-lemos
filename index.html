@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herbert Lemos | Assessoria para MEIs e pequenos negócios</title>
-<meta name="description" content="Herbert Lemos, assessoria para MEIs e pequenos negócios, de Goiânia/GO para todo o Brasil, com atendimento online: abertura de empresas, consultoria para MEIs, organização financeira, regularização, suporte administrativo e automação com IA.">
+<meta name="description" content="Herbert Lemos, assessoria para MEIs e pequenos negócios, de Goiânia/GO para todo o Brasil, com atendimento online: abertura de empresas, consultoria para MEIs, organização financeira, regularização e automação com IA.">
 <meta property="og:title" content="Herbert Lemos | Assessoria para MEIs e pequenos negócios">
 <meta property="og:description" content="Simplifique sua gestão. Cresça sem complicações.">
 <meta property="og:type" content="website">
@@ -491,11 +491,6 @@
         <p>Pendências resolvidas, cadastros atualizados e a empresa em dia com as obrigações legais.</p>
       </article>
       <article class="serv">
-        <svg viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h14l4 4h18v22H6z"/><path d="M6 14V8h12l4 4"/><path d="M16 28h16M16 34h10"/></svg>
-        <h3>Suporte administrativo</h3>
-        <p>Documentos e processos organizados, prontos para enviar ao contador ou aos órgãos competentes.</p>
-      </article>
-      <article class="serv">
         <svg viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="22" height="22" rx="3"/><path d="M24 19l1.8 3.7 3.7 1.3-3.7 1.3L24 29l-1.8-3.7-3.7-1.3 3.7-1.3z"/><path d="M19 13V7M29 13V7M19 41v-6M29 41v-6M13 19H7M13 29H7M41 19h-6M41 29h-6"/></svg>
         <h3>Automação com IA</h3>
         <p>Robôs e ferramentas inteligentes que lançam gastos, conferem documentos e avisam prazos por você, no WhatsApp, no Telegram ou na planilha.</p>
@@ -573,13 +568,19 @@
   // serviços: monta a faixa que desliza e duplica os cartões para o loop não ter fim
   const faixa = document.querySelector('.serv-grade');
   const trilho = document.createElement('div'); trilho.className = 'trilho';
-  [...faixa.children].forEach(c => trilho.appendChild(c));
-  [...trilho.children].forEach(c => {
+  const originais = [...faixa.children];
+  originais.forEach(c => trilho.appendChild(c));
+  faixa.appendChild(trilho);
+  const copiaGrupo = () => originais.forEach(c => {
     const copia = c.cloneNode(true); copia.setAttribute('aria-hidden','true');
     copia.querySelectorAll('a').forEach(a => a.tabIndex = -1);
     trilho.appendChild(copia);
   });
-  faixa.appendChild(trilho);
+  // repete os cartões até a metade da faixa ser mais larga que a tela (assim o loop nunca mostra buraco)
+  const larguraGrupo = trilho.scrollWidth;
+  let grupos = 1;
+  while (larguraGrupo * grupos < Math.max(screen.width, innerWidth) + 200 && grupos < 8) { copiaGrupo(); grupos++; }
+  for (let i = 0; i < grupos; i++) copiaGrupo(); // segunda metade idêntica à primeira
   const ajustaVelocidade = () => trilho.style.animationDuration = (trilho.scrollWidth / 2 / 45) + 's'; // ~45px por segundo
   addEventListener('resize', ajustaVelocidade); ajustaVelocidade();
   // no celular: segura o dedo para parar; ao soltar (ou se virar rolagem da página) volta a andar
