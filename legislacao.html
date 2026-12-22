@@ -134,6 +134,25 @@
     body{padding-bottom:50px}
     .wpp{bottom:66px;width:52px;height:52px}
   }
+  /* ===== ilustração do topo ===== */
+  .ilustra-box{position:absolute;right:max(3%,calc((100vw - 1160px)/2));top:110px;width:min(34vw,380px);z-index:1;pointer-events:none}
+  .ilustra{width:100%;height:auto;display:block;overflow:visible}
+  .rb-flutua,.lv-flutua{animation:flutua 5s ease-in-out infinite}
+  .rb-pisca{animation:pisca 2.4s ease-in-out infinite}
+  .rb-olhos{transform-origin:200px 154px;animation:piscar 5s infinite}
+  .rb-ondas{animation:ondas 2.4s ease-in-out infinite}
+  .rb-braco-d{transform-origin:295px 240px;animation:acena 5s ease-in-out infinite}
+  .lv-s1{animation:sobe 6s ease-in-out infinite}.lv-s2{animation:sobe 7s ease-in-out infinite 1s}.lv-s3{animation:sobe 8s ease-in-out infinite 2s}
+  .rb-aro,.lv-aro{filter:drop-shadow(0 0 10px rgba(12,192,223,.55))}
+  @keyframes flutua{50%{transform:translateY(-10px)}}
+  @keyframes pisca{50%{opacity:.35}}
+  @keyframes piscar{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+  @keyframes ondas{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes acena{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(4deg)}92%{transform:rotate(-10deg)}}
+  @keyframes sobe{50%{transform:translateY(-12px)}}
+  .topo-radar .wrap{position:relative;z-index:2}
+  @media (max-width:1240px){.ilustra-box{display:none}}
+  @media (prefers-reduced-motion:reduce){.ilustra *{animation:none!important}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
   /* ========== LEGISLAÇÃO ========== */
@@ -181,6 +200,46 @@
 
 <main>
 <section class="topo-radar" style="padding-bottom:40px">
+  <div class="ilustra-box" aria-hidden="true"><svg class="ilustra" viewBox="0 0 400 420" role="img" aria-label="Livro de leis com o emblema HAlexandre">
+  <defs>
+    <radialGradient id="lvBrilho" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#0cc0df" stop-opacity=".26"/><stop offset="1" stop-color="#0cc0df" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lvCapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23262c"/><stop offset="1" stop-color="#0f1013"/></linearGradient>
+    <clipPath id="lvEmb"><circle cx="212" cy="188" r="50"/></clipPath>
+  </defs>
+  <circle cx="205" cy="215" r="190" fill="url(#lvBrilho)"/>
+  <ellipse cx="205" cy="398" rx="110" ry="10" fill="#0cc0df" opacity=".12"/>
+  <g class="lv-flutua">
+    <!-- páginas (lateral) -->
+    <path d="M112 76 L300 76 L314 90 L314 368 L300 354 L112 354 Z" fill="#e9ecef"/>
+    <g stroke="#c4c9cf" stroke-width="1.2"><line x1="302" y1="84" x2="302" y2="356"/><line x1="306" y1="88" x2="306" y2="360"/><line x1="310" y1="92" x2="310" y2="364"/></g>
+    <!-- capa -->
+    <rect x="96" y="64" width="210" height="292" rx="10" fill="url(#lvCapa)" stroke="#3a3d44" stroke-width="3"/>
+    <rect x="96" y="64" width="30" height="292" rx="8" fill="#0b0c0e"/>
+    <g stroke="#3a3d44" stroke-width="2"><line x1="126" y1="92" x2="96" y2="92"/><line x1="126" y1="328" x2="96" y2="328"/></g>
+    <rect x="138" y="80" width="156" height="260" rx="6" fill="none" stroke="#0cc0df" stroke-opacity=".55" stroke-width="2"/>
+    <!-- emblema -->
+    <circle cx="212" cy="188" r="56" fill="#1f1f1f" stroke="#0cc0df" stroke-width="3" class="lv-aro"/>
+    <image href="assets/logo.webp" x="158" y="124" width="108" height="130" clip-path="url(#lvEmb)" preserveAspectRatio="xMidYMid slice"/>
+    <!-- título -->
+    <text x="216" y="282" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#ffffff">LEGISLAÇÃO</text>
+    <line x1="176" y1="296" x2="256" y2="296" stroke="#0cc0df" stroke-width="2"/>
+    <text x="216" y="318" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="9" letter-spacing="1" fill="#a3a8b0">RECEITA · SEFAZ-GO · GOIÂNIA</text>
+    <!-- fita marcadora -->
+    <path d="M270 354 L270 396 L281 386 L292 396 L292 354 Z" fill="#0cc0df"/>
+  </g>
+  <!-- símbolos flutuando -->
+  <g font-family="Playfair Display,Georgia,serif" font-style="italic" fill="#0cc0df">
+    <text x="330" y="120" font-size="40" class="lv-s1">§</text>
+    <text x="58" y="200" font-size="30" opacity=".7" class="lv-s2">§</text>
+    <text x="340" y="300" font-size="24" opacity=".5" class="lv-s3">§</text>
+  </g>
+  <!-- balança pequena -->
+  <g stroke="#0cc0df" stroke-width="2.5" fill="none" stroke-linecap="round" class="lv-balanca" opacity=".85">
+    <line x1="70" y1="290" x2="70" y2="340"/><line x1="50" y1="296" x2="90" y2="296"/>
+    <path d="M50 296 l-10 20 h20 z"/><path d="M90 296 l-10 20 h20 z"/><line x1="58" y1="340" x2="82" y2="340"/>
+  </g>
+</svg>
+</div>
   <div class="wrap">
     <span class="selo-novo">Atualizado várias vezes por dia</span>
     <h1>Novidades da <em>legislação</em></h1>

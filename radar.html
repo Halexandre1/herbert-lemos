@@ -147,6 +147,25 @@
     body{padding-bottom:50px}
     .wpp{bottom:66px;width:52px;height:52px}
   }
+  /* ===== ilustração do topo ===== */
+  .ilustra-box{position:absolute;right:max(3%,calc((100vw - 1160px)/2));top:110px;width:min(34vw,380px);z-index:1;pointer-events:none}
+  .ilustra{width:100%;height:auto;display:block;overflow:visible}
+  .rb-flutua,.lv-flutua{animation:flutua 5s ease-in-out infinite}
+  .rb-pisca{animation:pisca 2.4s ease-in-out infinite}
+  .rb-olhos{transform-origin:200px 154px;animation:piscar 5s infinite}
+  .rb-ondas{animation:ondas 2.4s ease-in-out infinite}
+  .rb-braco-d{transform-origin:295px 240px;animation:acena 5s ease-in-out infinite}
+  .lv-s1{animation:sobe 6s ease-in-out infinite}.lv-s2{animation:sobe 7s ease-in-out infinite 1s}.lv-s3{animation:sobe 8s ease-in-out infinite 2s}
+  .rb-aro,.lv-aro{filter:drop-shadow(0 0 10px rgba(12,192,223,.55))}
+  @keyframes flutua{50%{transform:translateY(-10px)}}
+  @keyframes pisca{50%{opacity:.35}}
+  @keyframes piscar{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+  @keyframes ondas{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes acena{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(4deg)}92%{transform:rotate(-10deg)}}
+  @keyframes sobe{50%{transform:translateY(-12px)}}
+  .topo-radar .wrap{position:relative;z-index:2}
+  @media (max-width:980px){.ilustra-box{display:none}}
+  @media (prefers-reduced-motion:reduce){.ilustra *{animation:none!important}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -177,6 +196,45 @@
 
 <main>
 <section class="topo-radar" style="padding-bottom:40px">
+  <div class="ilustra-box" aria-hidden="true"><svg class="ilustra" viewBox="0 0 400 420" role="img" aria-label="Robozinho com o emblema HAlexandre">
+  <defs>
+    <radialGradient id="rbBrilho" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#0cc0df" stop-opacity=".28"/><stop offset="1" stop-color="#0cc0df" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rbCorpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262c"/><stop offset="1" stop-color="#121317"/></linearGradient>
+    <clipPath id="rbEmb"><circle cx="200" cy="278" r="44"/></clipPath>
+  </defs>
+  <circle cx="200" cy="230" r="190" fill="url(#rbBrilho)"/>
+  <ellipse cx="200" cy="402" rx="92" ry="10" fill="#0cc0df" opacity=".12" class="rb-sombra"/>
+  <g class="rb-flutua">
+    <!-- antena -->
+    <line x1="200" y1="62" x2="200" y2="96" stroke="#3a3d44" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="200" cy="54" r="11" fill="#0cc0df" class="rb-pisca"/>
+    <!-- cabeça -->
+    <rect x="112" y="94" width="176" height="122" rx="40" fill="url(#rbCorpo)" stroke="#3a3d44" stroke-width="3"/>
+    <rect x="100" y="138" width="14" height="38" rx="7" fill="#26282d"/><rect x="286" y="138" width="14" height="38" rx="7" fill="#26282d"/>
+    <rect x="134" y="120" width="132" height="70" rx="28" fill="#050607" stroke="#0cc0df" stroke-opacity=".45" stroke-width="2"/>
+    <g class="rb-olhos" fill="#0cc0df">
+      <rect x="164" y="140" width="18" height="28" rx="9"/><rect x="218" y="140" width="18" height="28" rx="9"/>
+    </g>
+    <path d="M186 178 q14 9 28 0" stroke="#0cc0df" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- pescoço -->
+    <rect x="182" y="214" width="36" height="14" rx="5" fill="#26282d"/>
+    <!-- corpo -->
+    <rect x="128" y="224" width="144" height="122" rx="34" fill="url(#rbCorpo)" stroke="#3a3d44" stroke-width="3"/>
+    <circle cx="200" cy="278" r="50" fill="#1f1f1f" stroke="#0cc0df" stroke-width="3" class="rb-aro"/>
+    <image href="assets/logo.webp" x="152" y="226" width="96" height="116" clip-path="url(#rbEmb)" preserveAspectRatio="xMidYMid slice"/>
+    <!-- braços -->
+    <g class="rb-braco-e"><rect x="88" y="236" width="34" height="84" rx="17" fill="url(#rbCorpo)" stroke="#3a3d44" stroke-width="3"/><circle cx="105" cy="326" r="13" fill="#26282d"/></g>
+    <g class="rb-braco-d"><rect x="278" y="236" width="34" height="84" rx="17" fill="url(#rbCorpo)" stroke="#3a3d44" stroke-width="3"/><circle cx="295" cy="326" r="13" fill="#26282d"/></g>
+    <!-- pernas -->
+    <rect x="154" y="344" width="30" height="34" rx="12" fill="#26282d"/><rect x="216" y="344" width="30" height="34" rx="12" fill="#26282d"/>
+  </g>
+  <!-- sinais de "radar" -->
+  <g fill="none" stroke="#0cc0df" stroke-linecap="round" class="rb-ondas">
+    <path d="M228 40 q14 14 0 28" stroke-width="3" opacity=".7"/><path d="M240 30 q24 24 0 48" stroke-width="3" opacity=".4"/>
+    <path d="M172 40 q-14 14 0 28" stroke-width="3" opacity=".7"/><path d="M160 30 q-24 24 0 48" stroke-width="3" opacity=".4"/>
+  </g>
+</svg>
+</div>
   <div class="wrap">
     <span class="selo-novo">Atualizado todo dia</span>
     <h1>Radar de <em>IA</em></h1>
