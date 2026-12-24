@@ -1,7 +1,7 @@
 {
- "atualizado_em": "23/12/2026 20:47",
+ "atualizado_em": "24/12/2026 14:23",
  "status": {
-  "Receita Federal": "ok (49)",
+  "Receita Federal": "ok (55)",
   "SEFAZ-GO": "ok (32)",
   "Goiânia": "ok (4)"
  },
@@ -92,6 +92,72 @@
   "do_20261223_000008930.pdf"
  ],
  "atos": [
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Declaratório Executivo",
+   "titulo": "Ato Declaratório Executivo Coana nº 169, de 22/12/2026",
+   "resumo": "Certifica como Operador Econômico Autorizado a pessoa jurídica que especifica.",
+   "data": "2026-12-24",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155350",
+   "orgao": "Coordenação-Geral de Administração Aduaneira",
+   "id": "rfb:155350",
+   "visto_em": "2026-12-24"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Declaratório Executivo",
+   "titulo": "Ato Declaratório Executivo Coana nº 168, de 23/12/2026",
+   "resumo": "Certifica como Operador Econômico Autorizado as pessoas jurídicas que especifica.",
+   "data": "2026-12-24",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155346",
+   "orgao": "Coordenação-Geral de Administração Aduaneira",
+   "id": "rfb:155346",
+   "visto_em": "2026-12-24"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Conjunto",
+   "titulo": "Ato Conjunto RFB/CGIBS nº 27, de 22/12/2026",
+   "resumo": "Altera o Ato Conjunto RFB/CGIBS nº 4, de 30 de julho de 2026, que estabelece as datas de início da obrigatoriedade de emissão dos documentos fiscais eletrônicos de que tratam os arts. 112 do Decreto nº 12.955, de 29 de abril de 2026, e da Resolução CGIBS nº 6, de 30 de abril de 2026.",
+   "data": "2026-12-23",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155343",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil / Comitê Gestor do Imposto sobre Bens e Serviços",
+   "id": "rfb:155343",
+   "visto_em": "2026-12-24"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Conjunto",
+   "titulo": "Ato Conjunto RFB/CGIBS nº 26, de 22/12/2026",
+   "resumo": "Dispõe sobre as hipóteses, os critérios e as condições de suspensão da Contribuição Social sobre Bens e Serviços - CBS e do Imposto sobre Bens e Serviços - IBS nas operações com hidrocarbonetos líquidos derivados de petróleo não combustíveis ou de gás natural, inclusive nafta, adquiridos por centrais petroquímicas para utilização como insumo pela indústria petroquímica.",
+   "data": "2026-12-23",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155342",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil / Comitê Gestor do Imposto sobre Bens e Serviços",
+   "id": "rfb:155342",
+   "visto_em": "2026-12-24"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Conjunto",
+   "titulo": "Ato Conjunto RFB/CGIBS nº 25, de 22/12/2026",
+   "resumo": "Dispõe sobre os limites percentuais mínimos e máximos e os parâmetros percentuais aplicáveis sobre o valor de referência dos bens imóveis para fins de determinação do valor de mercado como base de cálculo da Contribuição Social sobre Bens e Serviços - CBS e do Imposto sobre Bens e Serviços - IBS, nas operações não onerosas ou a valor inferior ao de mercado de locação, cessão e arrendamento de bens imóveis, bem como de constituição, transmissão ou cessão de direitos reais sobre bens imóveis.",
+   "data": "2026-12-23",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155344",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil / Comitê Gestor do Imposto sobre Bens e Serviços",
+   "id": "rfb:155344",
+   "visto_em": "2026-12-24"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Conjunto",
+   "titulo": "Ato Conjunto RFB/CGIBS nº 24, de 22/12/2026",
+   "resumo": "Estabelece os procedimentos de habilitação para fins de suspensão do pagamento da Contribuição Social sobre Bens e Serviços - CBS e do Imposto sobre Bens e Serviços - IBS no fornecimento de bens materiais com o fim específico de exportação a empresa comercial exportadora e no fornecimento de produtos agropecuários in natura para contribuinte do regime regular que promova industrialização destinada à exportação para o exterior, bem como os procedimentos de cancelamento dessas habilitações.",
+   "data": "2026-12-23",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155341",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil / Comitê Gestor do Imposto sobre Bens e Serviços",
+   "id": "rfb:155341",
+   "visto_em": "2026-12-24"
+  },
   {
    "fonte": "Receita Federal",
    "tipo": "Solução de Consulta",
