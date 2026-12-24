@@ -1,7 +1,7 @@
 {
- "atualizado_em": "24/12/2026 14:23",
+ "atualizado_em": "24/12/2026 20:39",
  "status": {
-  "Receita Federal": "ok (55)",
+  "Receita Federal": "ok (57)",
   "SEFAZ-GO": "ok (32)",
   "Goiânia": "ok (4)"
  },
@@ -92,6 +92,28 @@
   "do_20261223_000008930.pdf"
  ],
  "atos": [
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Portaria",
+   "titulo": "Portaria Cotec nº 350, de 23/12/2026",
+   "resumo": "Altera a Portaria Cotec nº 54, de 8 de junho de 2017, que dispõe sobre as formas e critérios de segurança da informação para o acesso a dados da Secretaria da Receita Federal do Brasil (RFB) por órgãos convenentes ou por órgãos e entidades da Administração Pública Federal direta, autárquica e fundacional.",
+   "data": "2026-12-24",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155371",
+   "orgao": "Coordenação-Geral de Tecnologia e Segurança da Informação",
+   "id": "rfb:155371",
+   "visto_em": "2026-12-24"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Portaria",
+   "titulo": "Portaria Coana nº 221, de 22/12/2026",
+   "resumo": "Dispõe sobre o monitoramento de veículos e unidades de carga no trânsito aduaneiro rodoviário de passagem.",
+   "data": "2026-12-24",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155370",
+   "orgao": "Coordenação-Geral de Administração Aduaneira",
+   "id": "rfb:155370",
+   "visto_em": "2026-12-24"
+  },
   {
    "fonte": "Receita Federal",
    "tipo": "Ato Declaratório Executivo",
