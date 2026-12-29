@@ -1,8 +1,8 @@
 {
- "atualizado_em": "28/12/2026 17:57",
+ "atualizado_em": "29/12/2026 01:17",
  "status": {
-  "Receita Federal": "ok (34)",
-  "SEFAZ-GO": "erro: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+  "Receita Federal": "ok (33)",
+  "SEFAZ-GO": "ok (32)",
   "Goiânia": "ok (4)"
  },
  "dom_lidos": [
@@ -89,7 +89,8 @@
   "do_20261218_000008927.pdf",
   "do_20261221_000008928.pdf",
   "do_20261222_000008929.pdf",
-  "do_20261223_000008930.pdf"
+  "do_20261223_000008930.pdf",
+  "do_20261228_000008931.pdf"
  ],
  "atos": [
   {
