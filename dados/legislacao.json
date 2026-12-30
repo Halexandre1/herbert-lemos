@@ -1,7 +1,7 @@
 {
- "atualizado_em": "29/12/2026 21:51",
+ "atualizado_em": "30/12/2026 14:50",
  "status": {
-  "Receita Federal": "ok (119)",
+  "Receita Federal": "ok (125)",
   "SEFAZ-GO": "ok (32)",
   "Goiânia": "ok (4)"
  },
@@ -94,6 +94,72 @@
   "do_20261229_000008932.pdf"
  ],
  "atos": [
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Resolução",
+   "titulo": "Resolução CGSN nº 200, de 28/12/2026",
+   "resumo": "Dispõe sobre a suspensão temporária da eficácia de dispositivos das Resoluções do Comitê Gestor do Simples Nacional - CGSN relativos à implementação da Reforma Tributária do Consumo.",
+   "data": "2026-12-29",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155520",
+   "orgao": "Comitê Gestor do Simples Nacional",
+   "id": "rfb:155520",
+   "visto_em": "2026-12-30"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Portaria",
+   "titulo": "Portaria RFB nº 775, de 22/12/2026",
+   "resumo": "Dispõe sobre programa de autorregularização para o cumprimento dos requisitos e das condições previstos para os convênios firmados entre a União, por intermédio da Secretaria Especial da Receita Federal do Brasil, e o Distrito Federal e municípios, relativos à fiscalização e à cobrança do Imposto sobre a Propriedade Territorial Rural.",
+   "data": "2026-12-29",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155519",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "id": "rfb:155519",
+   "visto_em": "2026-12-30"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Instrução Normativa",
+   "titulo": "Instrução Normativa RFB nº 2357, de 23/12/2026",
+   "resumo": "Altera a Instrução Normativa RFB nº 2.110, de 17 de outubro de 2022, que dispõe sobre normas gerais de tributação previdenciária e de arrecadação das contribuições sociais destinadas à Previdência Social e das contribuições devidas a terceiros, administradas pela Secretaria Especial da Receita Federal do Brasil.",
+   "data": "2026-12-29",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155522",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "id": "rfb:155522",
+   "visto_em": "2026-12-30"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Declaratório Executivo",
+   "titulo": "Ato Declaratório Executivo Cofis nº 21, de 28/12/2026",
+   "resumo": "Aprova o Programa Gerador da Declaração de Serviços Médicos e de Saúde (PGD Dmed 2027)",
+   "data": "2026-12-29",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155523",
+   "orgao": "Coordenação-Geral de Fiscalização",
+   "id": "rfb:155523",
+   "visto_em": "2026-12-30"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Conjunto",
+   "titulo": "Ato Conjunto RFB nº 29, de 29/12/2026",
+   "resumo": "Dispõe sobre as alíquotas da Contribuição Social sobre Bens e Serviços - CBS e do Imposto sobre Bens e Serviços - IBS aplicáveis no ano-calendário de 2027 para as operações que especifica.",
+   "data": "2026-12-29",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155521",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "id": "rfb:155521",
+   "visto_em": "2026-12-30"
+  },
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Ato Conjunto",
+   "titulo": "Ato Conjunto RFB nº 28, de 29/12/2026",
+   "resumo": "Estende ao período de 1º de janeiro a 28 de fevereiro de 2027 a aplicação do Ato Conjunto RFB/CGIBS nº 5, de 12 de agosto de 2026, que regulamenta o Programa Nacional de Conformidade Tributária.",
+   "data": "2026-12-29",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155524",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "id": "rfb:155524",
+   "visto_em": "2026-12-30"
+  },
   {
    "fonte": "Receita Federal",
    "tipo": "Portaria",
