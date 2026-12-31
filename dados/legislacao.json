@@ -1,9 +1,9 @@
 {
- "atualizado_em": "30/12/2026 14:50",
+ "atualizado_em": "30/12/2026 21:33",
  "status": {
   "Receita Federal": "ok (125)",
   "SEFAZ-GO": "ok (32)",
-  "Goiânia": "ok (4)"
+  "Goiânia": "ok (6)"
  },
  "dom_lidos": [
   "do_20260824_000008848.pdf",
@@ -91,9 +91,34 @@
   "do_20261222_000008929.pdf",
   "do_20261223_000008930.pdf",
   "do_20261228_000008931.pdf",
-  "do_20261229_000008932.pdf"
+  "do_20261229_000008932.pdf",
+  "do_20261230_000008933.pdf"
  ],
  "atos": [
+  {
+   "fonte": "Goiânia",
+   "tipo": "Portaria",
+   "titulo": "Portaria nº 45, de 29 de dezembro de 2026",
+   "resumo": "Estabelece o Calendário Fiscal aplicável aos tributos municipais para o exercício fiscal de 2027.",
+   "data": "2026-12-30",
+   "link": "https://www.goiania.go.gov.br/Download/legislacao/diariooficial/2026/do_20261230_000008933.pdf#page=93",
+   "orgao": "Secretaria Municipal da Fazenda de Goiânia",
+   "trecho": "Art. 1º. Fica estabelecido, conforme disposições e tabelas abaixo, o seguinte Calendário Fiscal dos tributos municipais para vigência no exercício de 2027: 1. ISS – DO IMPOSTO SOBRE SERVIÇOS DE QUALQUER NATUREZA PROFISSIONAIS AUTÔNOMOS (Inclusive Liberais) EMPRESAS EM GERAL Parcela Data vencimento Competência Data Vencimento Única ou 1ª parcela 29/01/2027 Janeiro/2027 15/02/2027 2ª 26/02/2027 Fevereiro/2027 15/03/2027 3ª 31/03/2027 Março/2027 15/04/2027 4ª 30/04/2027 Abril/2027 17/05/2027 5ª 31/05/2027 Maio/2027 15/06/2027 6ª 30/06/2027 Junho/2027 15/07/2027 7ª 30/07/2027 Julho/2027 16/08/2027 8ª 31/08/2027 Agosto/2027 15/09/2027 9ª 30/09/2027 Setembro/2027 15/10/2027 10ª 29/10/2027…",
+   "id": "gyn:Portaria:45/2026:Secretaria da Fazenda",
+   "visto_em": "2026-12-30"
+  },
+  {
+   "fonte": "Goiânia",
+   "tipo": "Instrução Normativa",
+   "titulo": "Instrução Normativa nº 12, de 29 de dezembro de 2026",
+   "resumo": "Estabelece os fatores de atualização monetária para o exercício de 2027.",
+   "data": "2026-12-30",
+   "link": "https://www.goiania.go.gov.br/Download/legislacao/diariooficial/2026/do_20261230_000008933.pdf#page=98",
+   "orgao": "Secretaria Municipal da Fazenda de Goiânia",
+   "trecho": "Art. 1º. Todos os créditos fiscais, tributários e não tributários do Município de Goiânia, serão atualizados monetariamente nos termos desta Instrução Normativa, com vigência a partir de 1º de janeiro de 2027. Art. 2º. Todos os valores vincendos em 2027, serão atualizados pela variação do Índice de Preços ao Consumidor Amplo – IPCA, do IBGE – Instituto Brasileiro de Geografia e Estatística dos últimos 12 meses no índice de 4,82% (quatro inteiros e oitenta e dois décimos por cento). Parágrafo único. Os valores previstos na Planta Genérica de Valores Imobiliários do Município de Goiânia, definidos na Lei nº 9.704, de 4 de dezembro de 2015, referente ao valor venal do terreno, aplicados no…",
+   "id": "gyn:Instrução Normativa:12/2026:Secretaria da Fazenda",
+   "visto_em": "2026-12-30"
+  },
   {
    "fonte": "Receita Federal",
    "tipo": "Resolução",
@@ -141,22 +166,22 @@
   {
    "fonte": "Receita Federal",
    "tipo": "Ato Conjunto",
-   "titulo": "Ato Conjunto RFB nº 29, de 29/12/2026",
+   "titulo": "Ato Conjunto RFB/CGIBS nº 29, de 29/12/2026",
    "resumo": "Dispõe sobre as alíquotas da Contribuição Social sobre Bens e Serviços - CBS e do Imposto sobre Bens e Serviços - IBS aplicáveis no ano-calendário de 2027 para as operações que especifica.",
    "data": "2026-12-29",
    "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155521",
-   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil / Comitê Gestor do Imposto sobre Bens e Serviços",
    "id": "rfb:155521",
    "visto_em": "2026-12-30"
   },
   {
    "fonte": "Receita Federal",
    "tipo": "Ato Conjunto",
-   "titulo": "Ato Conjunto RFB nº 28, de 29/12/2026",
+   "titulo": "Ato Conjunto RFB/CGIBS nº 28, de 29/12/2026",
    "resumo": "Estende ao período de 1º de janeiro a 28 de fevereiro de 2027 a aplicação do Ato Conjunto RFB/CGIBS nº 5, de 12 de agosto de 2026, que regulamenta o Programa Nacional de Conformidade Tributária.",
    "data": "2026-12-29",
    "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155524",
-   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil / Comitê Gestor do Imposto sobre Bens e Serviços",
    "id": "rfb:155524",
    "visto_em": "2026-12-30"
   },
