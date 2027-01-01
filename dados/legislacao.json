@@ -1,9 +1,9 @@
 {
- "atualizado_em": "31/12/2026 21:50",
+ "atualizado_em": "01/01/2027 15:22",
  "status": {
-  "Receita Federal": "ok (142)",
+  "Receita Federal": "ok (134)",
   "SEFAZ-GO": "ok (32)",
-  "Goiânia": "ok (4)"
+  "Goiânia": "erro: lista_diarios.asp: 500 Server Error: Internal Server Error for url: https://www.goiania.go.gov.br/shtml//portal/casacivil/lista_diarios.asp?ano=2027"
  },
  "dom_lidos": [
   "do_20260824_000008848.pdf",
@@ -95,6 +95,17 @@
   "do_20261230_000008933.pdf"
  ],
  "atos": [
+  {
+   "fonte": "Receita Federal",
+   "tipo": "Instrução Normativa",
+   "titulo": "Instrução Normativa RFB nº 2360, de 30/12/2026",
+   "resumo": "Altera a Instrução Normativa RFB nº 2.305, de 31 de dezembro de 2025, que dispõe sobre a redução linear dos incentivos e benefícios de natureza tributária, financeira ou creditícia concedidos no âmbito da União.",
+   "data": "2026-12-31",
+   "link": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/155579",
+   "orgao": "Secretaria Especial da Receita Federal do Brasil",
+   "id": "rfb:155579",
+   "visto_em": "2027-01-01"
+  },
   {
    "fonte": "Receita Federal",
    "tipo": "Solução de Consulta",
